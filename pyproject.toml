@@ -1,0 +1,23 @@
+# Macht den Code in src/stadtentwicklung als Python-Paket installierbar, damit Notebooks, Skripte
+# und Tests alle `import stadtentwicklung` schreiben können. Abhängigkeiten stehen in environment.yml.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leipzig-stadtentwicklung"
+version = "0.1.0"
+description = "Stadtentwicklung in Leipzig: Wie sich die 63 Ortsteile verändern"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Fyn Knorn" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stadtentwicklung = ["fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

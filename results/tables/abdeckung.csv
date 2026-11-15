@@ -1,0 +1,48 @@
+datei,reihe,merkmale,von,bis,zeitpunkte,ortsteile,luecken_prozent
+k15_r03,Bundestagswahlen,8,1994,2025,9,63,18.1
+k15_r01,Europawahlen,9,1994,2024,7,63,22.2
+k15_r04,Landtagswahlen,10,1994,2024,7,63,29.2
+k15_r07,Oberbürgermeisterwahlen,7,1994,2020,11,63,7.8
+k15_r05,Stadtratswahlen,9,1994,2024,7,63,26.1
+k07_r03,Arbeitslose,16,2000,2025,26,63,37.1
+k06_r03,Baufertigstellungen,5,2000,2025,26,63,1.2
+k06_r01,Baugenehmigungen,5,2000,2025,26,63,1.3
+k07_r01,Beschäftigte,10,2000,2025,25,63,29.5
+k02_r01,Einwohner,5,2000,2025,26,63,0.0
+k02_r03,Einwohner nach Alter,3,2000,2025,26,63,0.0
+k02_r04,Einwohner nach Familienstand,4,2000,2025,26,63,0.0
+k08_r03,Firmen (WZ 2003),13,2000,2008,9,63,0.0
+k03_r01,Geborene und Gestorbene,3,2000,2025,26,63,0.0
+k06_r04,Gebäudebestand,6,2000,2025,26,63,6.9
+k08_r04,Handwerksbetriebe,9,2000,2017,18,63,0.0
+k03_r04,Wanderungen (unrevidiert),6,2000,2021,22,63,0.0
+k02_r06,Wohnberechtigte Einwohner,5,2000,2025,26,63,0.0
+k02_r07,Wohnberechtigte Einwohner nach Alter,3,2000,2025,26,63,0.0
+k02_r08,Wohnberechtigte Einwohner nach Familienstand,4,2000,2025,26,63,0.0
+k06_r05,Wohnungsbestand,3,2000,2025,26,63,1.8
+k04_r06,Ärzte,1,2000,2016,17,60,18.2
+k10_r01,Kraftfahrzeugbestand,15,2001,2025,25,63,31.7
+k08_r06,Einzelhandel,20,2002,2013,6,63,8.3
+k04_r08,Apotheken,1,2003,2019,17,63,0.0
+k02_r09,Einwohnerdichte,1,2004,2025,22,63,0.0
+k12_r01,Straftaten,5,2004,2025,22,63,5.7
+k01_r01,Flächennutzung,9,2006,2020,7,63,17.5
+k02_r10,Personenhaushalte,12,2006,2025,20,63,0.0
+k04_r09,Alten- und Pflegeheime,3,2008,2019,8,63,25.0
+k02_r05,Einwohner mit Migrationshintergrund,8,2008,2025,18,63,0.2
+k04_r04,Grundsicherung für Arbeitssuchende (SGB II),23,2008,2025,18,63,1.8
+k04_r10,Kinderspielplätze,2,2008,2019,11,63,0.0
+k08_r01,Firmen (WZ 2008),18,2009,2025,17,63,0.0
+k04_r01,Kindertagesstätten (Angemeldete Kinder),7,2010,2025,16,63,1.4
+k09_r03,Lebensunterhalt,4,2011,2023,7,63,0.1
+k09_r01,Nettoeinkommen,2,2011,2023,7,63,0.0
+k05_r03,Schul- und Berufsabschlüsse,9,2011,2023,7,63,0.0
+k06_r07,Wohnsituation,3,2011,2023,7,63,4.1
+k06_r06,Wohnungsmieten,3,2011,2023,7,60,16.6
+k02_r11,Familien mit Kindern,22,2015,2025,11,63,5.4
+k03_r03,Wanderungen,6,2015,2025,11,63,0.1
+k04_r11,Zufriedenheitsfaktoren,4,2015,2023,5,63,0.0
+k09_r04,Bruttomonatsentgelte,1,2017,2024,8,62,3.6
+k04_r02,Kindertagesbetreuung (Kapazitäten),4,2020,2022,3,63,0.0
+k08_r05,Handwerksbetriebe,9,2022,2025,2,63,0.0
+k02_r12,Bevölkerungsvorausberechnung,1,2026,2030,5,63,0.0
