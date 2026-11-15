@@ -30,8 +30,9 @@ TYPEN = {
     "Schon oben": ("Südvorstadt", "#e87ba4", ["miete", "hochschule", "einkommen"]),
     "Innenstadt im Bauboom": ("Zentrum", "#008300", ["neubau", "migration", "einkommen"]),
     "Plattenbau im Umbruch": ("Grünau-Mitte", "#eda100", ["migration", "sgb2", "miete"]),
-    "Ruhige Wohnlagen": ("Liebertwolkwitz", "#eb6834", ["alter", "miete", "migration"]),
+    "Ruhige Wohnlagen": ("Liebertwolkwitz", "#eb6834", ["miete", "migration", "hochschule"]),
 }
+IMMER = ["alter"]  # Kennzahlen, die bei jedem Typ stehen (auf Fyns Wunsch)
 KENNZAHL = {  # Merkmal → (Beschriftung, Einheit, Nachkommastellen)
     "miete": ("Grundmiete, Leipzig = 100", "", 0),
     "hochschule": ("Hochschulabschluss", " %", 0),
@@ -141,7 +142,7 @@ def abbildung(tabelle: pd.DataFrame, brief: pd.DataFrame):
     leipzig = brief.loc["Leipzig"]
 
     plots.use_style()
-    hoehe_zoll = 13.2
+    hoehe_zoll = 13.7
     fig = plt.figure(figsize=(12, hoehe_zoll))
     kopf = plots.title_block(
         fig, "Typen der Entwicklung, 63 Ortsteile 2011/13 bis 2021/23",
@@ -162,7 +163,7 @@ def abbildung(tabelle: pd.DataFrame, brief: pd.DataFrame):
 
     # Feste Maße in Zoll: Kopf über der Karte, Karte, Text darunter, Abstand zur nächsten Reihe
     zoll = 1 / hoehe_zoll
-    karte_h, ueber, unter, luecke = 2.75, 0.75, 1.25, 0.25
+    karte_h, ueber, unter, luecke = 2.75, 0.75, 1.5, 0.25
     oben = kopf - 0.015 - kachel - 0.25 * zoll
     for i, (name, (_, farbe, kennzahlen)) in enumerate(TYPEN.items()):
         x0 = 0.035 + (i % 3) * 0.325
@@ -190,7 +191,7 @@ def abbildung(tabelle: pd.DataFrame, brief: pd.DataFrame):
         zeile("z. B. " + ", ".join(sicher[:3]), -4, fontsize=8, color=plots.SECONDARY)
         zeile("Typ", -24, x=0.83, ha="right", fontsize=7, color=plots.MUTED)
         zeile("Leipzig", -24, x=1.0, ha="right", fontsize=7, color=plots.MUTED)
-        for k, m in enumerate(kennzahlen):
+        for k, m in enumerate(kennzahlen + [m for m in IMMER if m not in kennzahlen]):
             text, einheit, stellen = KENNZAHL[m]
             y = -36 - 16 * k
             zeile(text, y, fontsize=8.5, color=plots.INK)
