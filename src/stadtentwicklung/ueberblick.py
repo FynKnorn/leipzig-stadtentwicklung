@@ -15,7 +15,7 @@ FARBEN = LinearSegmentedColormap.from_list("miete", ["#fbe6da", plots.ORANGE, "#
 KEINE_DATEN = "#ecebe6"
 
 
-def beschriften(ax, karte, werte: pd.Series) -> None:
+def beschriften(ax, karte, werte: pd.Series, text=None) -> None:
     """Namen neben die Stadt setzen (links oder rechts, je nach Lage) und mit einer feinen Linie
     zum Ortsteil verbinden; in der Innenstadt wäre direkt auf der Karte kein Platz."""
     minx, miny, maxx, maxy = karte.total_bounds
@@ -30,7 +30,8 @@ def beschriften(ax, karte, werte: pd.Series) -> None:
         for punkt, name, wert in sorted(eintraege, key=lambda e: -e[0].y):
             # untereinander, mindestens ein Zeilenabstand, sonst auf Höhe des Ortsteils
             y_text = punkt.y if y_text is None else min(punkt.y, y_text - abstand)
-            ax.annotate(f"{name}  +{plots.de(wert)} %", (punkt.x, punkt.y),
+            beschriftung = text(name, wert) if text else f"{name}  +{plots.de(wert)} %"
+            ax.annotate(beschriftung, (punkt.x, punkt.y),
                         xytext=(x_text, y_text), ha="right" if links else "left", va="center",
                         fontsize=8.5, fontweight=600, color=plots.INK,
                         arrowprops={"arrowstyle": "-", "color": plots.SECONDARY, "lw": 0.6,
