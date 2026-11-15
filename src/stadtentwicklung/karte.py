@@ -51,8 +51,10 @@ def gewichte(spalten) -> pd.Series:
     return 1 / np.sqrt(themen.map(themen.value_counts()))
 
 
-def standardisieren(werte: pd.DataFrame, ew: pd.Series) -> tuple[pd.DataFrame, pd.Series]:
-    """Je Jahr minus Leipzig im Schnitt, dann geteilt durch die gemeinsame Streuung je Merkmal."""
+def standardisieren(werte: pd.DataFrame, ew: pd.Series,
+                    streuung: pd.Series | None = None) -> tuple[pd.DataFrame, pd.Series]:
+    """Je Jahr minus Leipzig im Schnitt, dann geteilt durch die gemeinsame Streuung je Merkmal.
+    streuung: fester Maßstab von außen (Rückblick-Test), sonst aus den Daten selbst."""
     werte = werte.copy()
     werte[LOGARITHMISCH] = np.log1p(werte[LOGARITHMISCH])
     def mittel(gruppe):
@@ -61,7 +63,8 @@ def standardisieren(werte: pd.DataFrame, ew: pd.Series) -> tuple[pd.DataFrame, p
 
     leipzig = werte.groupby(level="jahr").apply(mittel)
     zentriert = werte - leipzig.reindex(werte.index.get_level_values("jahr")).to_numpy()
-    streuung = zentriert.std()
+    if streuung is None:
+        streuung = zentriert.std()
     return (zentriert / streuung).clip(-KAPPEN, KAPPEN), streuung
 
 
@@ -72,12 +75,12 @@ def hauptkomponenten(z: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     return vt.T, s ** 2 / np.sum(s ** 2)
 
 
-def raum(lang: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def raum(lang: pd.DataFrame, streuung: pd.Series | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Die Merkmale standardisiert und nach Thema gewichtet (eine Zeile je Ortsteil und Jahr) und
     ihre Fehlerspanne auf derselben Skala. Abstände in diesem Raum sind die Ähnlichkeit, die Karte
     (Schritt 3), Typen (4) und Zeitmaschine (5) gemeinsam nutzen."""
     werte, se = breit(lang), breit(lang, "se")
-    z, streuung = standardisieren(werte, einwohner(werte.index))
+    z, streuung = standardisieren(werte, einwohner(werte.index), streuung)
     w = gewichte(z.columns)
     return z * w, (se / streuung * w).fillna(0)
 

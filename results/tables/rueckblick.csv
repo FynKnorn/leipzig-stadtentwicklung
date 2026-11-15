@@ -1,0 +1,9 @@
+stichjahr,ziel,verfahren,treffer_top,fehler,fehler_unten,fehler_oben,rangfolge,rangfolge_unten,rangfolge_oben,raum_fehler,raum_fehler_unten,raum_fehler_oben,verlaesslichkeit_wirklichkeit,zm_besser_als_beste_grundlinie,beste_grundlinie
+2015,2019,Keine Veränderung,1.587,0.254,0.211,0.3,,,,0.931,0.816,1.055,0.569,,Nachbarn
+2015,2019,Trend,3.0,0.353,0.291,0.42,-0.005,-0.237,0.22,1.404,1.229,1.607,0.569,,Nachbarn
+2015,2019,Nachbarn,4.0,0.257,0.209,0.307,0.153,-0.066,0.365,1.013,0.906,1.13,0.569,,Nachbarn
+2015,2019,Zeitmaschine,3.0,0.303,0.252,0.357,-0.01,-0.215,0.202,1.035,0.926,1.155,0.569,0.21,Nachbarn
+2019,2023,Keine Veränderung,1.587,0.265,0.222,0.312,,,,0.966,0.863,1.086,0.5,,Trend
+2019,2023,Trend,2.0,0.358,0.295,0.424,0.135,-0.076,0.345,1.389,1.209,1.58,0.5,,Trend
+2019,2023,Nachbarn,2.0,0.291,0.244,0.344,0.111,-0.117,0.33,1.054,0.944,1.178,0.5,,Trend
+2019,2023,Zeitmaschine,3.0,0.242,0.196,0.293,0.381,0.179,0.541,1.019,0.921,1.121,0.5,0.92,Trend

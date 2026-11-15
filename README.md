@@ -53,6 +53,12 @@ Die Aufwertung scheint durch den Leipziger Osten zu wandern. Volkmarsdorf steht 
 
 ![Zeitmaschine: sechs Ortsteile und ihre Zwillinge vor zehn Jahren](results/figures/zeitmaschine.png)
 
+Schritt 6 fertig: **Der Rückblick-Test.** `python -m stadtentwicklung.rueckblick` gibt jedem Verfahren nur die Daten bis zu einem Stichjahr (2015 oder 2019), aufbereitet wie in Schritt 2, aber ohne ein späteres Jahr. Daraus sagt es vorher, wie stark jeder Ortsteil in den vier Jahren danach aufwertet. Die Zeitmaschine (drei Zwillinge, vor dem Test festgelegt) tritt gegen drei einfache Regeln an: Nichts ändert sich, der Trend der letzten vier Jahre geht weiter, oder der Ortsteil macht, was seine Nachbarn gemacht haben. Gemessen wird, wie gut die Reihenfolge aller 63 Ortsteile stimmt (Rangkorrelation, 90-%-Spanne durch Ziehen mit Zurücklegen) und wie viele der zehn vorne gesehenen Ortsteile wirklich unter den zehn stärksten waren ([Kennzahlen](results/tables/rueckblick.csv), [je Ortsteil](results/tables/rueckblick_ortsteile.csv)).
+
+Die Zeitmaschine besteht nur zur Hälfte. Für 2019 → 2023 trifft sie die Reihenfolge besser als jede einfache Regel (0,38 gegenüber höchstens 0,14; in 92 % der Ziehungen vorn). Für 2015 → 2019 hat sie keine Aussagekraft (−0,01). Damals konnte sie nur Zwillinge aus 2011 nutzen. Volkmarsdorf und Anger-Crottendorf sah sie in beiden Tests vorne, beide haben sich bisher aber kaum bewegt. In beiden Tests liegen 3 ihrer 10 Tipps richtig (gewürfelt: 1,6). Etwa die Hälfte der echten Veränderung in vier Jahren ist Messrauschen der Bürgerumfrage, mehr als rund 0,7 kann deshalb kein Verfahren erreichen. Der Ausblick in Schritt 7 ist darum ein vorsichtiger Hinweis, keine Vorhersage.
+
+![Rückblick-Test: Tipp der Zeitmaschine und echte Aufwertung, 2015 → 2019 und 2019 → 2023](results/figures/rueckblick.png)
+
 ## Fahrplan
 
 | | Schritt | Stand |
@@ -62,7 +68,7 @@ Die Aufwertung scheint durch den Leipziger Osten zu wandern. Volkmarsdorf steht 
 | 3 | Karte der Entwicklung: alle Ortsteile und Jahre in einem gemeinsamen Raum (Hauptkomponenten), Wege von 2011 bis heute | fertig |
 | 4 | Typen der Entwicklung: Verläufe gruppieren, Steckbrief je Typ | fertig |
 | 5 | Zeitmaschine: für jeden Ortsteil der ähnlichste frühere Zustand eines anderen Ortsteils | fertig |
-| 6 | Rückblick-Test: nur Daten bis zum Stichjahr, Vorhersage über vier Jahre (2015 → 2019, 2019 → 2023), gegen einfache Grundlinien | |
+| 6 | Rückblick-Test: nur Daten bis zum Stichjahr, Vorhersage über vier Jahre (2015 → 2019, 2019 → 2023), gegen einfache Grundlinien | fertig |
 | 7 | Ausblick: welche Ortsteile als Nächstes unter Druck geraten, mit Unsicherheit; Abgleich mit Plänen der Stadt und Berichten | |
 | 8 | Schaubilder und PDF-Bericht mit Lebenslauf aller 63 Ortsteile | |
 
