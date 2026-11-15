@@ -5,7 +5,7 @@ Plagwitz, Lindenau und Connewitz haben sich in 15 Jahren stark verändert. Welch
 <details>
 <summary>English summary</summary>
 
-How are Leipzig's 63 districts (Ortsteile) changing, and which neighbourhood comes next? The project follows every district through the city's open small-area statistics (population and age, migration, rents, income, employment), places each district's path on a common map of development (principal components), groups typical trajectories and uses a "time machine" to find districts that look today like others did ten years ago. A backtest checks whether this works: the method only sees data up to 2016 and has to predict what happened by 2023. The result is a plain-language PDF report in German with a short profile of every district. Status: step 1 of 8 done. All 48 small-area series (340,794 values, mostly 2000–2025, all 63 districts) load with one command. First look: rents of existing contracts rose by 38 % citywide from 2011 to 2023, most in Lindenau (+53 %), Reudnitz-Thonberg and Plagwitz (+50 % each), while the population grew by 22 % to 634,000.
+How are Leipzig's 63 districts (Ortsteile) changing, and which neighbourhood comes next? The project follows every district through the city's open small-area statistics (population and age, migration, rents, income, employment), places each district's path on a common map of development (principal components), groups typical trajectories and uses a "time machine" to find districts that look today like others did ten years ago. A backtest checks whether this works: the method only sees data up to 2016 and has to predict what happened by 2023. The result is a plain-language PDF report in German with a short profile of every district. Status: steps 1 and 2 of 8 done. All 48 small-area series (340,794 values, mostly 2000–2025, all 63 districts) load with one command. First look: rents of existing contracts rose by 38 % citywide from 2011 to 2023, most in Lindenau (+53 %), Reudnitz-Thonberg and Plagwitz (+50 % each), while the population grew by 22 % to 634,000. Step 2 builds 13 indicators per district and survey year (2011–2023). The five survey-based ones (roughly 65 answers per district) are smoothed over time and towards the city district (small area estimation with a Gaussian process) and carry honest error bands: 91–95 % of held-out survey values fall inside the 95 % band.
 
 </details>
 
@@ -17,12 +17,20 @@ Schritt 1 fertig: **Alle Daten sind offen und mit einem Befehl ladbar.** `python
 
 Erster Blick: Die Grundmiete laufender Verträge ist in Leipzig von 2011 bis 2023 um 38 % gestiegen (5,00 auf 6,88 €/m²), am stärksten in Lindenau (+53 %), Reudnitz-Thonberg und Plagwitz (je +50 %; je Ortsteil das Mittel der Umfragen 2011/13 gegen 2021/23). Im selben Zeitraum wuchs die Stadt um 22 % auf 634.000 Einwohner (`python -m stadtentwicklung.ueberblick`).
 
+Schritt 2 fertig: **13 Merkmale je Ortsteil und Umfragejahr, Umfragewerte mit ehrlicher Fehlerspanne.** `python -m stadtentwicklung.merkmale` macht daraus eine Tabelle: 63 Ortsteile × 7 Umfragejahre (2011 bis 2023) × 13 Merkmale aus fünf Themen. Das sind Bevölkerung (Wachstum, Alter, Kinder, Haushalte mit einer Person, Migrationshintergrund), Bewegung (Zuzüge, Neubau), soziale Lage (SGB-II-Quote, Beschäftigte), Wohnen (Grundmiete, Umzugsabsicht) sowie Bildung und Einkommen. Es zählen Anteile statt Zählungen, Geld steht relativ zur Stadt (Leipzig = 100). Was geprüft und verworfen wurde, steht mit Grund im [Steckbrief der Merkmale](results/tables/merkmale.csv).
+
+Die fünf Merkmale aus der Bürgerumfrage sind Stichproben mit geschätzt rund 65 Antworten je Ortsteil und schwanken von Umfrage zu Umfrage stark (Hochschulabschluss: ± 7 Prozentpunkte). Das Rauschen ist in kleinen und großen Ortsteilen gleich groß und lässt sich über die Zeit vom echten Wandel trennen: Echte Unterschiede wiederholen sich in den nächsten Umfragen, Rauschen nicht. Danach wird jeder Wert geglättet, gestützt auf die anderen Jahre und den Stadtbezirk (Small Area Estimation), und bekommt eine Fehlerspanne. Gegenprobe: Lässt man einzelne Umfragewerte weg und schätzt sie aus den übrigen, liegen 91 bis 95 % in der 95-%-Spanne.
+
+Zwei Funde dabei. Erstens unterscheidet sich die Mietbelastung zwischen Nachbar-Ortsteilen kaum mehr, als das Rauschen erklärt, und fliegt deshalb raus. Zweitens liegen die Ortsteilwerte zu Bildung und Einkommen ab 2015 im Mittel deutlich über dem Stadtwert (Hochschulabschluss 2015: 40 statt 24 %), wahrscheinlich weil nur der Stadtwert hochgerechnet ist. Sie werden deshalb je Jahr auf den Stadtwert geeicht. Mit `--bis 2015` rechnet alles nur mit Daten bis 2015, für den Rückblick-Test.
+
+![Umfragewerte vor und nach dem Glätten](results/figures/umfrage_glaettung.png)
+
 ## Fahrplan
 
 | | Schritt | Stand |
 |---|---|---|
 | 1 | Daten laden und prüfen: alle kleinräumigen Reihen der Stadt, Ortsteil-Grenzen, Abdeckung je Reihe und Jahr | fertig |
-| 2 | Merkmale wählen und aufbereiten: Anteile statt Zählungen, Unsicherheit der Umfragewerte, Lücken | |
+| 2 | Merkmale wählen und aufbereiten: Anteile statt Zählungen, Unsicherheit der Umfragewerte, Lücken | fertig |
 | 3 | Karte der Entwicklung: alle Ortsteile und Jahre in einem gemeinsamen Raum (Hauptkomponenten), Wege von 2011 bis heute | |
 | 4 | Typen der Entwicklung: Verläufe gruppieren, Steckbrief je Typ | |
 | 5 | Zeitmaschine: für jeden Ortsteil der ähnlichste frühere Zustand eines anderen Ortsteils | |

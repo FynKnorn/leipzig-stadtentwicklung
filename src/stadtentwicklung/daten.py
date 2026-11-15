@@ -194,6 +194,12 @@ def aufbereiten() -> pd.DataFrame:
     return tabelle
 
 
+def reihe(tabelle: pd.DataFrame, datei: str, merkmal: str, ebene: str = "Ortsteil") -> pd.DataFrame:
+    """Ein Merkmal als Tabelle: eine Zeile je Gebiet, eine Spalte je Jahr."""
+    teil = tabelle[(tabelle.datei == datei) & (tabelle.merkmal == merkmal) & (tabelle.ebene == ebene)]
+    return teil.pivot_table(index="gebiet", columns="jahr", values="wert", observed=True)
+
+
 def abdeckung(tabelle: pd.DataFrame) -> pd.DataFrame:
     """Je Reihe: wie viele Merkmale, welche Jahre, wie viele der 63 Ortsteile, wie viele Lücken."""
     ot = tabelle[tabelle.ebene == "Ortsteil"]

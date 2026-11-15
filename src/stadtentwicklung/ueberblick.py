@@ -15,12 +15,6 @@ FARBEN = LinearSegmentedColormap.from_list("miete", ["#fbe6da", plots.ORANGE, "#
 KEINE_DATEN = "#ecebe6"
 
 
-def reihe(tabelle: pd.DataFrame, datei: str, merkmal: str, ebene: str = "Ortsteil") -> pd.DataFrame:
-    """Ein Merkmal als Tabelle: eine Zeile je Gebiet, eine Spalte je Jahr."""
-    teil = tabelle[(tabelle.datei == datei) & (tabelle.merkmal == merkmal) & (tabelle.ebene == ebene)]
-    return teil.pivot_table(index="gebiet", columns="jahr", values="wert", observed=True)
-
-
 def beschriften(ax, karte, werte: pd.Series) -> None:
     """Namen neben die Stadt setzen (links oder rechts, je nach Lage) und mit einer feinen Linie
     zum Ortsteil verbinden; in der Innenstadt wäre direkt auf der Karte kein Platz."""
@@ -49,12 +43,12 @@ def mietanstieg() -> None:
     tabelle = pd.read_parquet(daten.TABELLE)
     # Mieten kommen aus der Bürgerumfrage (alle zwei Jahre, Stichprobe). Damit einzelne Umfragen
     # nicht zu viel Gewicht haben, zählt je Ende das Mittel aus zwei Umfragen.
-    miete = reihe(tabelle, "k06_r06", "Grundmiete")
+    miete = daten.reihe(tabelle, "k06_r06", "Grundmiete")
     vorher = miete[[2011, 2013]].mean(axis=1)
     nachher = miete[[2021, 2023]].mean(axis=1)
     anstieg = ((nachher / vorher - 1) * 100).dropna()
-    stadt = reihe(tabelle, "k06_r06", "Grundmiete", "Stadt").iloc[0]
-    einwohner = reihe(tabelle, "k02_r01", "Einwohner insgesamt", "Stadt").iloc[0]
+    stadt = daten.reihe(tabelle, "k06_r06", "Grundmiete", "Stadt").iloc[0]
+    einwohner = daten.reihe(tabelle, "k02_r01", "Einwohner insgesamt", "Stadt").iloc[0]
 
     karte = daten.ortsteile()
     karte["anstieg"] = karte.name.map(anstieg)
