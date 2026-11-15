@@ -52,6 +52,13 @@ def use_style() -> None:
 REPORT: dict | None = None
 REPORT_DIR = config.RESULTS_DIR / "report"
 REPORT_FONT_SCALE = 1.35
+# Dichte Abbildungen (Kärtchen, Listen) vertragen weniger Vergrößerung, sonst überlappt der Text
+REPORT_SCALE = {"typen_entwicklung": 1.2, "rueckblick": 1.1, "ausblick": 1.1, "karte_entwicklung": 1.15}
+
+
+def report_scale(name: str) -> float:
+    """Schriftfaktor einer Abbildung im Bericht; außerhalb des Berichts 1."""
+    return REPORT_SCALE.get(name, REPORT_FONT_SCALE) if REPORT is not None else 1.0
 CREDIT_BELOW = 0.02  # Quellenzeilen stehen ganz unten in der Abbildung (y unter diesem Anteil)
 
 
@@ -69,7 +76,7 @@ def save(fig: plt.Figure, name: str) -> Path:
                 head["quellen"] = " ".join(text.get_text().split())
                 text.remove()
         for text in fig.findobj(Text):
-            text.set_fontsize(text.get_fontsize() * REPORT_FONT_SCALE)
+            text.set_fontsize(text.get_fontsize() * report_scale(name))
         REPORT[name] = head
         REPORT_DIR.mkdir(parents=True, exist_ok=True)
         path = REPORT_DIR / f"{name}.png"

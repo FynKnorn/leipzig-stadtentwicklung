@@ -181,13 +181,13 @@ def abbildung(ergebnis: pd.DataFrame, pruefung: dict):
                handlelength=1.6, labelcolor=plots.SECONDARY)
 
     # --- rechts: Rangliste ---
-    bx = fig.add_axes([0.62, unten_rand, 0.35, hoehe])
+    bx = fig.add_axes([0.64, unten_rand, 0.34, hoehe])
     bx.set_xlim(0, 1)
     bx.set_ylim(TOP + 0.2, -1.1)
     bx.set_axis_off()
-    balken_x, balken_b = 0.47, 0.22
+    balken_x, balken_b = 0.56, 0.14
     bx.text(0, -0.9, "Die zehn stärksten Hinweise", fontsize=9, fontweight=600, va="bottom")
-    bx.text(balken_x, -0.9, "unter den zehn stärksten\n(von 300 Läufen)", fontsize=7.5,
+    bx.text(balken_x, -0.9, "unter den\nzehn stärksten\n(300 Läufe)", fontsize=7.5,
             color=plots.MUTED, va="bottom", linespacing=1.2)
     bx.text(1, -0.9, f"SGB II 2023 → {ende}\n(Leipzig {plots.de(pruefung['leipzig_2023'])} → "
             f"{plots.de(pruefung[f'leipzig_{ende}'])} %)", fontsize=7.5,
@@ -214,8 +214,8 @@ def abbildung(ergebnis: pd.DataFrame, pruefung: dict):
         else:
             bx.text(1, y, "keine Werte", fontsize=8, va="center", ha="right", color=plots.MUTED)
     if vorne:
-        bx.text(0, TOP + 0.15, "* schon 2015 und 2019 unter den Tipps, aber beide Male nicht\n"
-                "   unter den zehn stärksten Aufwertungen", fontsize=7.5, color=plots.SECONDARY,
+        bx.text(0, TOP + 0.15, "* schon 2015 und 2019 unter den Tipps,\n"
+                "   aber beide Male nicht unter den\n   zehn stärksten Aufwertungen", fontsize=7.5, color=plots.SECONDARY,
                 va="top", linespacing=1.35)
     bx.text(1, TOP + 0.15, "blau: schneller gesunken\nals in Leipzig", fontsize=7.5, ha="right",
             color=plots.BLUE, va="top", linespacing=1.35)

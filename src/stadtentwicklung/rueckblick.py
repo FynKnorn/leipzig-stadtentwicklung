@@ -250,10 +250,12 @@ def abbildung(tabelle: pd.DataFrame, je_ot: pd.DataFrame):
 
             zeile(titel, 6, fontsize=10, fontweight=600, color=plots.INK)
             if spalte == 0:
-                zeile("Treffer: " + (", ".join(getroffen) or "keiner"), -4, fontsize=8.5,
-                      fontweight=600, color=kraeftig)
-            zeile(textwrap.fill(f"{rest_text}: " + ", ".join(rest), 52, break_on_hyphens=False),
-                  -20 if spalte == 0 else -4, fontsize=8, color=plots.SECONDARY)
+                treffer_text = textwrap.fill("Treffer: " + (", ".join(getroffen) or "keiner"), 46,
+                                             break_on_hyphens=False)
+                zeile(treffer_text, -4, fontsize=8.5, fontweight=600, color=kraeftig)
+            versatz = -4 - 16 * (treffer_text.count("\n") + 1) if spalte == 0 else -4
+            zeile(textwrap.fill(f"{rest_text}: " + ", ".join(rest), 50, break_on_hyphens=False),
+                  versatz, fontsize=8, color=plots.SECONDARY)
 
         # --- Anzeigetafel ---
         t = tabelle[tabelle.stichjahr == stichjahr].set_index("verfahren")

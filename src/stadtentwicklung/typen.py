@@ -189,14 +189,14 @@ def abbildung(tabelle: pd.DataFrame, brief: pd.DataFrame):
               fontsize=8.5, color=plots.SECONDARY)
         sicher = tabelle[tabelle.typ == name].sort_values("sicherheit", ascending=False).index
         zeile("z. B. " + ", ".join(sicher[:3]), -4, fontsize=8, color=plots.SECONDARY)
-        zeile("Typ", -24, x=0.83, ha="right", fontsize=7, color=plots.MUTED)
+        zeile("Typ", -24, x=0.79, ha="right", fontsize=7, color=plots.MUTED)
         zeile("Leipzig", -24, x=1.0, ha="right", fontsize=7, color=plots.MUTED)
         for k, m in enumerate(kennzahlen + [m for m in IMMER if m not in kennzahlen]):
             text, einheit, stellen = KENNZAHL[m]
             y = -36 - 16 * k
             zeile(text, y, fontsize=8.5, color=plots.INK)
             zeile(f"{plots.de(b[f'{m}_vorher'], stellen)} → {plots.de(b[f'{m}_nachher'], stellen)}"
-                  f"{einheit}", y, x=0.83, ha="right", fontsize=9, fontweight=700, color=plots.INK)
+                  f"{einheit}", y, x=0.79, ha="right", fontsize=9, fontweight=700, color=plots.INK)
             zeile(f"{plots.de(leipzig[f'{m}_vorher'], stellen)} → "
                   f"{plots.de(leipzig[f'{m}_nachher'], stellen)}", y, x=1.0, ha="right",
                   fontsize=8, color=plots.MUTED)

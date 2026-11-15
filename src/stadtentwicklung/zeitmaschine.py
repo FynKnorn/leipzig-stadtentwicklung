@@ -68,9 +68,26 @@ def sicherheit(zw: pd.DataFrame, se: pd.DataFrame, jahre_heute, jahre_frueher, e
     return gleich / laeufe
 
 
+KURZ = {"miete": "Grundmiete", "sgb2": "SGB-II-Quote", "hochschule": "Hochschulabschluss",
+        "alter": "Durchschnittsalter"}
+
+
+def deutung(gebiet: str, zwilling: str, danach: float) -> str:
+    """Ein Satz je Paar: Was im Zwilling danach passiert ist und was das für den Ortsteil heißt.
+    `danach` ist die Veränderung des Zwillings auf dem Aufwertungs-Index (2011/13 → 2021/23)."""
+    if danach >= 0.6:
+        return f"Danach wertete {zwilling} stark auf. Hinweis: {gebiet} könnte folgen."
+    if danach >= 0.15:
+        return f"Danach wertete {zwilling} nur etwas auf. Hinweis: eher langsamer Wandel."
+    return f"Danach blieb {zwilling}, wo es war. Hinweis: {gebiet} ist wohl schon angekommen."
+
+
 def abbildung(ergebnis: pd.DataFrame):
     """Sechs Paar-Kärtchen: Ortsteil heute und sein Zwilling 2011/13 auf einer kleinen Karte,
-    darunter, was im Zwilling danach passiert ist, und wo der Ortsteil heute steht."""
+    darunter in Zeitreihenfolge die Werte heute, beim Zwilling damals und zehn Jahre später, und
+    ein Satz, was das heißt."""
+    import textwrap
+
     import matplotlib.pyplot as plt
 
     from stadtentwicklung import daten, plots
@@ -78,32 +95,45 @@ def abbildung(ergebnis: pd.DataFrame):
 
     klar = ergebnis[(ergebnis.aehnlichkeit_1 >= AEHNLICH_MIN) & (ergebnis.sicherheit >= SICHER_MIN)]
     paare = klar.sort_values("hinweis_aufwertung", ascending=False).head(KARTEN)
-    aufholend = klar[klar.typ == "Aufholende Mitte"].sort_values("hinweis_aufwertung").index[-1]
     karte_ot = daten.ortsteile().set_index("name")
     hell, kraeftig = "#9ec5f4", plots.BLUE
+    test = config.TABLES_DIR / "rueckblick.csv"  # entsteht erst in Schritt 6
+    test = pd.read_csv(test) if test.exists() else None
+    leipzig = pd.read_csv(config.TABLES_DIR / "typen_steckbriefe.csv").set_index("typ").loc["Leipzig"]
 
     plots.use_style()
-    hoehe_zoll = 13.9
+    s = plots.report_scale("zeitmaschine")  # Abstände wachsen mit der Schrift
+    karte_h, ueber, unter, luecke = 2.45, 0.95 * s, 1.85 * s, 0.15
+    hoehe_zoll = 14.6 + 2 * (ueber + unter - 2.8)
     fig = plt.figure(figsize=(12, hoehe_zoll))
     kopf = plots.title_block(
         fig, "Zeitmaschine: Ortsteile heute im Vergleich mit anderen vor zehn Jahren",
         "Die Aufwertung wandert durch den Leipziger Osten",
-        "Für jeden Ortsteil ist der ähnlichste Zustand eines anderen Ortsteils 2011/13 gesucht, "
-        "über alle 13 Merkmale. Was danach im Zwilling passiert ist, ist ein Hinweis, keine "
-        "Vorhersage; ob solche Hinweise taugen, prüft der Rückblick-Test. Gezeigt sind die sechs "
-        "klaren Paare mit dem stärksten Hinweis auf Aufwertung. Kräftig: Ortsteil heute, hell: "
-        "sein Zwilling.", width=95)
+        "Die Idee: Viertel gehen oft ähnliche Wege, nur zu verschiedenen Zeiten. Für jeden Ortsteil "
+        "ist der Ortsteil gesucht, der vor zehn Jahren (2011/13) am ähnlichsten dastand, über alle "
+        "13 Merkmale: sein Zwilling. Was dort in den zehn Jahren danach geschah, ist ein Hinweis, was "
+        "dem Ortsteil bevorstehen könnte. Je Paar von links nach rechts: der Ortsteil heute, sein "
+        "Zwilling damals, derselbe Zwilling zehn Jahre später. Kräftig: Ortsteil heute, hell: sein "
+        "Zwilling.", width=95)
     kachel = 0.07 * 12.4 / hoehe_zoll
+    if test is not None:
+        z = test[(test.stichjahr == test.stichjahr.max()) & (test.verfahren == "Zeitmaschine")].iloc[0]
+        zufall = test[(test.stichjahr == z.stichjahr) & (test.verfahren == "Keine Veränderung")].iloc[0]
+        mitte = (f"{plots.de(z.treffer_top)} von 10",
+                 f"Treffer im Rückblick-Test {z.stichjahr} → {z.ziel} (gewürfelt: "
+                 f"{plots.de(zufall.treffer_top, 1)})")
+    else:
+        mitte = (f"{len(paare)} Paare", "mit dem stärksten Hinweis auf Aufwertung")
     plots.tiles(fig, [
         (f"{len(klar)} von {len(ergebnis)}", "Ortsteilen haben einen klaren Zwilling"),
-        (aufholend, f"heute wie {ergebnis.loc[aufholend, 'zwilling_1']} 2011/13"),
+        mitte,
         (f"{plots.de(100 * ergebnis.sicherheit.mean())} %",
          "der Zwillinge bleiben in der Gegenprobe dieselben"),
     ], 0.03, kopf - 0.015, 0.94, height=kachel)
 
     zoll = 1 / hoehe_zoll
-    karte_h, ueber, unter, luecke = 2.6, 0.95, 1.55, 0.2
     oben = kopf - 0.015 - kachel - 0.2 * zoll
+    spalten = {"heute": 0.6, "damals": 0.8, "danach": 1.0}  # rechte Kante je Wertespalte
     for i, (gebiet, r) in enumerate(paare.iterrows()):
         x0 = 0.035 + (i % 3) * 0.325
         y_karte = oben - (i // 3) * (ueber + karte_h + unter + luecke) * zoll - (ueber + karte_h) * zoll
@@ -116,26 +146,43 @@ def abbildung(ergebnis: pd.DataFrame):
 
         def zeile(text, punkte, x=0.0, **stil):
             ax.annotate(text, (x, 0 if punkte < 0 else 1), xycoords="axes fraction",
-                        xytext=(0, punkte), textcoords="offset points",
+                        xytext=(0, punkte * s), textcoords="offset points",
                         va="top" if punkte < 0 else "bottom", **stil)
 
-        zeile(gebiet, 50, fontsize=11.5, fontweight=700, color=plots.INK)
-        zeile(f"heute wie {r.zwilling_1} 2011/13", 33, fontsize=9, color=plots.INK)
-        zeile(f"ähnlicher als {plots.de(min(99, round(100 * r.aehnlichkeit_1)))} % aller Paare · "
-              f"Zwilling sicher zu {plots.de(100 * r.sicherheit)} %", 17, fontsize=8,
-              color=plots.SECONDARY)
-        zeile(f"{r.zwilling_1} 2011/13 → 2021/23", -6, x=0.74, ha="right", fontsize=7,
-              color=plots.MUTED)
-        zeile("heute", -6, x=1.0, ha="right", fontsize=7, color=plots.MUTED)
+        zeile(f"steht heute so da wie {r.zwilling_1}\nvor zehn Jahren", 8, fontsize=9,
+              color=plots.INK, linespacing=1.3)
+        zeile(gebiet, 44, fontsize=11.5, fontweight=700, color=plots.INK)
+
+        kopf_stil = dict(ha="right", fontsize=7, color=plots.MUTED, linespacing=1.25)
+        zeile("Ortsteil\nheute", -6, x=spalten["heute"], fontweight=600,
+              **{**kopf_stil, "color": kraeftig})
+        zeile("Zwilling\ndamals", -6, x=spalten["damals"], **kopf_stil)
+        zeile("10 Jahre\nspäter", -6, x=spalten["danach"], **kopf_stil)
         for k, m in enumerate(DANACH):
-            text, einheit, stellen = KENNZAHL[m]
-            y = -20 - 16 * k
-            zeile(text, y, fontsize=8.5, color=plots.INK)
-            zeile(f"{plots.de(r[f'{m}_zwilling_damals'], stellen)} → "
-                  f"{plots.de(r[f'{m}_zwilling_danach'], stellen)}{einheit}", y, x=0.74,
-                  ha="right", fontsize=9, fontweight=700, color=plots.INK)
-            zeile(f"{plots.de(r[f'{m}_heute'], stellen)}{einheit}", y, x=1.0, ha="right",
-                  fontsize=9, color=kraeftig, fontweight=700)
+            _, einheit, stellen = KENNZAHL[m]
+            y = -30 - 16 * k
+            zeile(KURZ[m], y, fontsize=8.5, color=plots.INK)
+            zeile(f"{plots.de(r[f'{m}_heute'], stellen)}{einheit}", y, x=spalten["heute"],
+                  ha="right", fontsize=9, color=kraeftig, fontweight=700)
+            zeile(f"{plots.de(r[f'{m}_zwilling_damals'], stellen)}{einheit}", y,
+                  x=spalten["damals"], ha="right", fontsize=9, color=plots.INK)
+            zeile("→", y, x=0.83, ha="center", fontsize=9, color=plots.MUTED)
+            zeile(f"{plots.de(r[f'{m}_zwilling_danach'], stellen)}{einheit}", y,
+                  x=spalten["danach"], ha="right", fontsize=9, color=plots.INK, fontweight=700)
+        satz = deutung(gebiet, r.zwilling_1, ergebnis.aufwertung_bisher.get(r.zwilling_1, 0.0))
+        satz = "\n".join(textwrap.fill(t, 48, break_on_hyphens=False)
+                         for t in satz.replace(". ", ".|", 1).split("|"))
+        zeile(satz, -30 - 16 * len(DANACH) - 4,
+              fontsize=8.5, color=plots.INK, linespacing=1.35)
+
+    def wert(m):
+        einheit = {"sgb2": " %", "hochschule": " %", "alter": " Jahre"}[m]
+        return (f"{KURZ[m]} {plots.de(leipzig[f'{m}_vorher'])} → "
+                f"{plots.de(leipzig[f'{m}_nachher'])}{einheit}")
+    vergleich = ", ".join(wert(m) for m in DANACH if m != "miete")
+    fig.text(0.03, y_karte - (unter + 0.3) * zoll, "Grundmiete: Leipzig = 100. Zum Vergleich ganz "
+             f"Leipzig in denselben zehn Jahren: {vergleich}.", fontsize=8, color=plots.SECONDARY,
+             va="top")
     fig.text(0.03, 0.012, config.QUELLE_STATISTIK + " (Bevölkerungsstatistik, Bürgerumfrage, "
              "Arbeitsagentur, Bautätigkeit), Ortsteil-Grenzen; Zeitmaschine: eigene Berechnung",
              fontsize=7.5, color=plots.MUTED)
