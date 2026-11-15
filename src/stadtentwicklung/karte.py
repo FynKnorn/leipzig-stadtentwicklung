@@ -72,14 +72,21 @@ def hauptkomponenten(z: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     return vt.T, s ** 2 / np.sum(s ** 2)
 
 
+def raum(lang: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Die Merkmale standardisiert und nach Thema gewichtet (eine Zeile je Ortsteil und Jahr) und
+    ihre Fehlerspanne auf derselben Skala. Abstände in diesem Raum sind die Ähnlichkeit, die Karte
+    (Schritt 3), Typen (4) und Zeitmaschine (5) gemeinsam nutzen."""
+    werte, se = breit(lang), breit(lang, "se")
+    z, streuung = standardisieren(werte, einwohner(werte.index))
+    w = gewichte(z.columns)
+    return z * w, (se / streuung * w).fillna(0)
+
+
 def karte(lang: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
     """Lange Merkmalstabelle (aus merkmale.aufbereiten, auch mit bis=…) → Koordinaten je
     Ortsteil und Jahr mit Fehlerspanne, Ladungen und erklärte Varianz."""
-    werte, se = breit(lang), breit(lang, "se")
-    ew = einwohner(werte.index)
-    z, streuung = standardisieren(werte, ew)
-    w = gewichte(z.columns)
-    zw = z * w
+    zw, se_zw = raum(lang)
+    ew = einwohner(zw.index)
     ladung, anteil = hauptkomponenten(zw)
     for i, merkmal in enumerate(RICHTUNG):
         if ladung[list(zw.columns).index(merkmal), i] < 0:
@@ -87,8 +94,8 @@ def karte(lang: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
     ladung = ladung[:, :ACHSEN]
     punkte = zw.to_numpy() @ ladung
     # Fehlerspanne: Umfragewerte sind unabhängig geschätzt, also addieren sich die Varianzen
-    se_achse = np.sqrt(((se / streuung * w).fillna(0).to_numpy() ** 2) @ ladung ** 2)
-    ergebnis = pd.DataFrame(index=werte.index)
+    se_achse = np.sqrt((se_zw.to_numpy() ** 2) @ ladung ** 2)
+    ergebnis = pd.DataFrame(index=zw.index)
     for i in range(ACHSEN):
         ergebnis[f"achse_{i + 1}"] = punkte[:, i]
         ergebnis[f"se_{i + 1}"] = se_achse[:, i]
