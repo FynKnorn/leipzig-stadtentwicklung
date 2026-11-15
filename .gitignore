@@ -21,3 +21,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+
+# Report figures (redrawn by stadtentwicklung.bericht)
+results/report/

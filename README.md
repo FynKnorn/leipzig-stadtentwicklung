@@ -67,6 +67,8 @@ Die stärksten Hinweise zeigen wieder auf den Leipziger Osten: Volkmarsdorf (in 
 
 ![Lagebild: wo es seit 2023 vermutlich aufwertet, erste Prüfung mit der SGB-II-Quote bis 2025, soziale Erhaltungsgebiete der Stadt](results/figures/ausblick.png)
 
+Schritt 8 im Entwurf: **Der Bericht.** `python -m stadtentwicklung.bericht <ziel.pdf>` druckt 22 Seiten über Chrome: Titelblatt der Reihe „Leipzig in Daten“, Inhalt und Impressum, das Wichtigste auf einer Seite, je Schritt eine Seite mit Abbildung, den Abgleich mit den Erhaltungsgebieten, die drei Prüfungen des Lagebilds, Grenzen, Technik und den Lebenslauf aller 63 Ortsteile. Die Abbildungen entstehen dafür ein zweites Mal in Berichtsfassung (`--abbildungen`). Das Titelbild ist eine Luftaufnahme des Völkerschlachtdenkmals von Wikimedia Commons (RealPixelStreet, CC BY-SA 4.0); `python -m stadtentwicklung.titelbild` lädt das Original und setzt es per Code in warmes Abendlicht.
+
 ## Fahrplan
 
 | | Schritt | Stand |
@@ -78,7 +80,7 @@ Die stärksten Hinweise zeigen wieder auf den Leipziger Osten: Volkmarsdorf (in 
 | 5 | Zeitmaschine: für jeden Ortsteil der ähnlichste frühere Zustand eines anderen Ortsteils | fertig |
 | 6 | Rückblick-Test: nur Daten bis zum Stichjahr, Vorhersage über vier Jahre (2015 → 2019, 2019 → 2023), gegen einfache Grundlinien | fertig |
 | 7 | Lagebild: wo es seit 2023 vermutlich aufwertet, mit Unsicherheit und erster Prüfung bis 2025; Abgleich mit den Erhaltungsgebieten der Stadt | fertig |
-| 8 | Schaubilder und PDF-Bericht mit Lebenslauf aller 63 Ortsteile | |
+| 8 | Schaubilder und PDF-Bericht mit Lebenslauf aller 63 Ortsteile | Entwurf |
 
 ## Daten
 
@@ -95,6 +97,12 @@ Daten liegen nicht im Repo, sondern in `data/` (von Git ignoriert) und sind mit 
 conda env create -f environment.yml
 conda activate leipzig-stadtentwicklung
 python -m stadtentwicklung.daten
+```
+
+Danach die Schritte der Reihe nach (`merkmale`, `karte`, `typen`, `zeitmaschine`, `rueckblick`, `ausblick`) und zum Schluss den Bericht:
+
+```bash
+python -m stadtentwicklung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Stadtentwicklung/Wandel-der-Ortsteile_Leipzig_2026-11.pdf"
 ```
 
 Nach Änderungen an `environment.yml`: `conda env update -f environment.yml --prune`.
