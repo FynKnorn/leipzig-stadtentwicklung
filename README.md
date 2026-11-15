@@ -59,6 +59,12 @@ Die Zeitmaschine besteht nur zur Hälfte. Für 2019 → 2023 trifft sie die Reih
 
 ![Rückblick-Test: Tipp der Zeitmaschine und echte Aufwertung, 2015 → 2019 und 2019 → 2023](results/figures/rueckblick.png)
 
+Schritt 7 fertig: **Der Ausblick.** `python -m stadtentwicklung.ausblick` lässt die Zeitmaschine mit allen Daten bis 2023 laufen. Für jeden Ortsteil zeigt sie, was in seinen drei ähnlichsten Zwillingen (Stand 2011 bis 2019) in den vier Jahren danach passiert ist. Wie sicher ein Hinweis ist, zeigen 300 Läufe, in denen die Umfragewerte im Rahmen ihrer Unsicherheit verwackelt werden. Gezählt wird, wie oft ein Ortsteil dabei unter den zehn stärksten Hinweisen landet ([alle Ortsteile](results/tables/ausblick.csv)). „Aufwertung“ heißt hier: Die Zusammensetzung verschiebt sich zu höheren Mieten, mehr Hochschulabschlüssen und weniger SGB II. Ob Menschen verdrängt werden, zeigen diese Daten nicht.
+
+Die stärksten Hinweise zeigen wieder auf den Leipziger Osten: Volkmarsdorf (in 98 % der Läufe unter den zehn stärksten), Neustadt-Neuschönefeld (97 %), Anger-Crottendorf (86 %) und Schönefeld-Abtnaundorf (79 %). 6 der 10 stärksten Hinweise liegen ganz oder teilweise in einem [sozialen Erhaltungsgebiet](https://www.leipzig.de/leipzig-strategie/stadtentwicklung/stadterneuerung/soziale-erhaltungssatzungen/die-gebiete) der Stadt. Zufällig wären es etwa 2 (p = 0,003). Schönefeld kam erst 2025 dazu, nach dem Ende unserer Daten. Unabhängig ist dieser Abgleich nicht, denn die Stadt prüft ihre Gebiete teils mit denselben Daten. Die Erhaltungsgebiete im Westen (Lindenau, Plagwitz, Connewitz) haben schwache Hinweise, weil sie schon oben angekommen sind. Nicht auf der Liste der Stadt steht Mockau-Süd (54 %), das heute weit unter dem Leipziger Schnitt liegt. Vorsicht bei Volkmarsdorf, Anger-Crottendorf und Schönefeld-Abtnaundorf: Die Zeitmaschine sah sie schon 2015 und 2019 vorne, aufgewertet haben sie seitdem aber nur langsam. Das passt zu Stimmen aus dem Viertel, nach denen der Druck im Osten „erst allmählich“ entsteht ([L-IZ, Januar 2022](https://www.l-iz.de/politik/leipzig/2022/01/das-viertel-waechst-die-mieten-steigen-mit-zuzug-neubau-und-sanierung-geht-auch-verdraengung-einher-427212)).
+
+![Ausblick: Hinweise auf Aufwertung bis 2027 und soziale Erhaltungsgebiete der Stadt](results/figures/ausblick.png)
+
 ## Fahrplan
 
 | | Schritt | Stand |
@@ -69,7 +75,7 @@ Die Zeitmaschine besteht nur zur Hälfte. Für 2019 → 2023 trifft sie die Reih
 | 4 | Typen der Entwicklung: Verläufe gruppieren, Steckbrief je Typ | fertig |
 | 5 | Zeitmaschine: für jeden Ortsteil der ähnlichste frühere Zustand eines anderen Ortsteils | fertig |
 | 6 | Rückblick-Test: nur Daten bis zum Stichjahr, Vorhersage über vier Jahre (2015 → 2019, 2019 → 2023), gegen einfache Grundlinien | fertig |
-| 7 | Ausblick: welche Ortsteile als Nächstes unter Druck geraten, mit Unsicherheit; Abgleich mit Plänen der Stadt und Berichten | |
+| 7 | Ausblick: welche Ortsteile als Nächstes unter Druck geraten, mit Unsicherheit; Abgleich mit Plänen der Stadt und Berichten | fertig |
 | 8 | Schaubilder und PDF-Bericht mit Lebenslauf aller 63 Ortsteile | |
 
 ## Daten

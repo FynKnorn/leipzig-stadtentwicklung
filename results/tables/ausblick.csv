@@ -1,0 +1,64 @@
+gebiet,typ,zwilling_1,zwilling_2,zwilling_3,hinweis,hinweis_unten,hinweis_oben,top_anteil,index_heute,bisher,miete_heute,sgb2_heute,hochschule_heute,erhaltungsgebiet
+Volkmarsdorf,Schnelle Aufwertung,Neustadt-Neuschönefeld 2011,Neustadt-Neuschönefeld 2013,Neustadt-Neuschönefeld 2015,0.477,0.304,0.62,0.983,-0.593,0.134,90.434,26.309,32.35,Eisenbahnstraße (2020)
+Neustadt-Neuschönefeld,Schnelle Aufwertung,Reudnitz-Thonberg 2015,Reudnitz-Thonberg 2013,Lindenau 2017,0.414,0.246,0.6,0.967,0.371,0.2,96.904,17.368,35.265,Eisenbahnstraße (2020)
+Zentrum-Südost,Innenstadt im Bauboom,Neustadt-Neuschönefeld 2019,Neustadt-Neuschönefeld 2017,Lindenau 2017,0.265,-0.185,0.41,0.347,1.759,0.447,119.218,13.377,35.273,
+Anger-Crottendorf,Aufholende Mitte,Kleinzschocher 2017,Kleinzschocher 2019,Kleinzschocher 2015,0.256,0.159,0.574,0.863,-0.448,-0.124,94.193,12.288,30.254,Am Lene-Voigt-Park (2020)
+Schönefeld-Abtnaundorf,Aufholende Mitte,Anger-Crottendorf 2011,Anger-Crottendorf 2013,Kleinzschocher 2013,0.243,0.086,0.51,0.793,-0.649,0.226,92.111,16.829,23.158,Schönefeld (2025)
+Mockau-Süd,Aufholende Mitte,Sellerhausen-Stünz 2019,Möckern 2015,Möckern 2013,0.228,-0.067,0.535,0.543,-1.336,-0.046,90.575,15.595,19.277,
+Altlindenau,Schnelle Aufwertung,Lindenau 2019,Connewitz 2013,Reudnitz-Thonberg 2017,0.203,-0.128,0.417,0.35,0.757,0.273,104.551,11.992,37.206,Alt-Lindenau (2020)
+Eutritzsch,Aufholende Mitte,Stötteritz 2019,Gohlis-Nord 2019,Stötteritz 2013,0.191,-0.138,0.325,0.25,0.084,0.232,96.817,8.196,26.314,Eutritzsch (2020)
+Gohlis-Mitte,Schon oben,Stötteritz 2017,Stötteritz 2015,Stötteritz 2019,0.178,-0.048,0.314,0.203,0.496,-0.366,100.454,4.933,36.408,
+Dölitz-Dösen,Ruhige Wohnlagen,Leutzsch 2019,Leutzsch 2017,Leutzsch 2015,0.178,-0.008,0.349,0.347,-0.192,0.121,97.508,8.37,34.93,
+Baalsdorf,Ruhige Wohnlagen,Plaußig-Portitz 2017,Plaußig-Portitz 2015,Plaußig-Portitz 2013,0.172,-0.244,0.566,0.437,-0.876,-0.488,92.772,2.401,33.083,
+Sellerhausen-Stünz,Aufholende Mitte,Mockau-Nord 2015,Mockau-Süd 2019,Mockau-Nord 2019,0.16,-0.096,0.687,0.62,-1.506,-0.166,89.37,14.971,21.446,Eisenbahnstraße (2020)
+Leutzsch,Aufholende Mitte,Stötteritz 2015,Stötteritz 2013,Stötteritz 2011,0.153,-0.121,0.308,0.213,-0.016,0.211,97.763,9.836,35.238,"Alt-Lindenau (2020), Leutzsch (2022)"
+Kleinzschocher,Aufholende Mitte,Stötteritz 2011,Stötteritz 2013,Eutritzsch 2013,0.142,-0.077,0.292,0.163,-0.058,0.212,102.04,12.335,30.058,Plagwitz/Kleinzschocher (2022)
+Plagwitz,Schon oben,Connewitz 2013,Zentrum-Nord 2019,Connewitz 2015,0.125,-0.16,0.227,0.073,1.126,-0.354,112.291,7.143,41.588,"Lindenau (2020), Plagwitz/Kleinzschocher (2022)"
+Zentrum-Nord,Schon oben,Zentrum-West 2017,Zentrum-Süd 2013,Zentrum-Süd 2011,0.108,-0.093,0.472,0.48,1.705,0.19,112.975,6.326,42.436,
+Mockau-Nord,Plattenbau im Umbruch,Möckern 2017,Möckern 2019,Sellerhausen-Stünz 2015,0.097,-0.014,0.427,0.44,-1.097,0.827,87.425,12.272,20.753,
+Miltitz,Ruhige Wohnlagen,Großzschocher 2017,Böhlitz-Ehrenberg 2019,Böhlitz-Ehrenberg 2017,0.031,-0.229,0.242,0.087,-1.632,-0.864,91.886,3.678,25.443,
+Mölkau,Ruhige Wohnlagen,Holzhausen 2017,Böhlitz-Ehrenberg 2019,Burghausen-Rückmarsdorf 2019,0.017,-0.378,0.236,0.07,-0.757,-0.622,97.318,3.849,34.435,
+Hartmannsdorf-Knautnaundorf,Ruhige Wohnlagen,Knautkleeberg-Knauthain 2013,Knautkleeberg-Knauthain 2019,Wiederitzsch 2019,-0.001,-0.427,0.283,0.1,-0.611,-0.414,106.715,4.642,28.236,
+Schleußig,Schon oben,Zentrum-Nordwest 2015,Gohlis-Süd 2019,Südvorstadt 2017,-0.001,-0.214,0.218,0.053,1.418,-0.252,110.989,3.694,49.82,
+Heiterblick,Ruhige Wohnlagen,Miltitz 2011,Böhlitz-Ehrenberg 2019,Großzschocher 2017,-0.007,-0.198,0.183,0.04,-1.258,-0.836,98.888,4.642,23.154,
+Böhlitz-Ehrenberg,Ruhige Wohnlagen,Dölitz-Dösen 2019,Liebertwolkwitz 2019,Wahren 2011,-0.008,-0.315,0.225,0.073,-0.662,0.062,100.613,7.349,29.333,
+Liebertwolkwitz,Ruhige Wohnlagen,Böhlitz-Ehrenberg 2019,Böhlitz-Ehrenberg 2017,Böhlitz-Ehrenberg 2015,-0.008,-0.286,0.125,0.01,-0.725,-0.131,104.505,6.031,23.825,
+Schönau,Aufholende Mitte,Lausen-Grünau 2015,Gohlis-Nord 2019,Lausen-Grünau 2017,-0.017,-0.197,0.156,0.013,-1.264,-0.062,87.266,21.313,22.98,
+Grünau-Ost,Plattenbau im Umbruch,Paunsdorf 2019,Schönefeld-Ost 2017,Grünau-Nord 2013,-0.018,-0.123,0.236,0.067,-2.921,-0.17,78.775,21.34,18.342,
+Engelsdorf,Ruhige Wohnlagen,Böhlitz-Ehrenberg 2019,Böhlitz-Ehrenberg 2017,Liebertwolkwitz 2019,-0.02,-0.175,0.179,0.023,-0.938,-0.568,96.687,4.269,25.103,
+Zentrum-Nordwest,Schon oben,Zentrum-West 2017,Schleußig 2019,Gohlis-Süd 2019,-0.027,-0.286,0.126,0.007,2.277,-0.273,116.017,3.398,49.219,
+Neulindenau,Aufholende Mitte,Schönau 2019,Gohlis-Nord 2019,Eutritzsch 2015,-0.04,-0.319,0.195,0.047,0.029,1.027,100.282,13.569,27.373,
+Seehausen,Ruhige Wohnlagen,Engelsdorf 2011,Engelsdorf 2013,Lindenthal 2011,-0.053,-0.305,0.174,0.027,-0.078,0.097,99.801,1.743,24.218,
+Schönefeld-Ost,Plattenbau im Umbruch,Paunsdorf 2019,Grünau-Ost 2017,Paunsdorf 2017,-0.057,-0.315,0.142,0.013,-2.145,-0.219,87.368,21.918,20.962,
+Reudnitz-Thonberg,Schnelle Aufwertung,Connewitz 2019,Lindenau 2019,Plagwitz 2019,-0.062,-0.28,0.227,0.067,1.025,0.031,107.265,8.57,34.501,Am Lene-Voigt-Park (2020)
+Paunsdorf,Plattenbau im Umbruch,Lausen-Grünau 2019,Grünau-Nord 2017,Grünau-Nord 2011,-0.062,-0.261,0.159,0.033,-1.944,0.147,88.566,25.866,18.84,
+Gohlis-Süd,Ruhige Wohnlagen,Gohlis-Mitte 2015,Gohlis-Mitte 2011,Gohlis-Mitte 2013,-0.063,-0.283,0.109,0.01,1.011,-0.237,102.482,7.553,39.8,
+Althen-Kleinpösna,Ruhige Wohnlagen,Plaußig-Portitz 2019,Lützschena-Stahmeln 2019,Lindenthal 2019,-0.071,-0.336,0.33,0.13,-1.025,-0.344,94.603,2.416,23.311,
+Lindenau,Schnelle Aufwertung,Plagwitz 2019,Plagwitz 2017,Plagwitz 2015,-0.072,-0.253,0.108,0.0,1.363,0.316,108.938,10.102,43.747,Lindenau (2020)
+Lößnig,Ruhige Wohnlagen,Schönefeld-Ost 2015,Schönefeld-Ost 2013,Schönefeld-Ost 2017,-0.082,-0.425,0.019,0.01,-1.452,-0.081,92.413,12.792,27.437,
+Grünau-Mitte,Plattenbau im Umbruch,Grünau-Nord 2019,Grünau-Nord 2017,Grünau-Nord 2015,-0.105,-0.278,0.058,0.0,-2.785,-0.139,81.097,31.172,17.224,
+Knautkleeberg-Knauthain,Ruhige Wohnlagen,Wiederitzsch 2019,Wiederitzsch 2015,Wiederitzsch 2017,-0.111,-0.472,0.133,0.017,-0.19,-0.142,106.715,2.843,32.704,
+Zentrum-West,Schon oben,Zentrum-Süd 2015,Zentrum-Süd 2019,Zentrum-Süd 2013,-0.114,-0.4,-0.029,0.0,2.52,0.116,119.417,5.062,43.744,
+Thekla,Ruhige Wohnlagen,Großzschocher 2019,Großzschocher 2017,Mockau-Nord 2015,-0.12,-0.228,0.424,0.257,-1.589,-0.252,90.002,10.321,24.845,
+Möckern,Aufholende Mitte,Eutritzsch 2015,Leutzsch 2011,Leutzsch 2013,-0.13,-0.278,0.123,0.017,0.004,0.172,95.704,12.165,25.547,
+Marienbrunn,Schon oben,Meusdorf 2019,Lößnig 2013,Lößnig 2011,-0.143,-0.468,0.28,0.077,-0.178,0.098,101.717,6.318,33.774,
+Zentrum-Süd,Schon oben,Südvorstadt 2019,Plagwitz 2019,Südvorstadt 2015,-0.143,-0.33,0.126,0.013,1.818,-0.13,109.714,4.657,44.641,
+Zentrum,Innenstadt im Bauboom,Zentrum-Ost 2017,Zentrum-Ost 2019,Zentrum-Süd 2017,-0.157,-0.346,0.032,0.007,2.977,0.879,125.315,6.136,41.568,
+Grünau-Nord,Plattenbau im Umbruch,Grünau-Mitte 2019,Grünau-Mitte 2015,Grünau-Mitte 2017,-0.182,-0.283,0.038,0.003,-2.639,-0.086,79.478,28.678,15.603,
+Südvorstadt,Schon oben,Plagwitz 2017,Gohlis-Süd 2019,Plagwitz 2019,-0.183,-0.377,0.087,0.003,1.617,-0.142,108.882,4.53,45.607,
+Stötteritz,Aufholende Mitte,Dölitz-Dösen 2011,Leutzsch 2013,Dölitz-Dösen 2013,-0.189,-0.385,0.111,0.007,0.458,0.239,102.042,7.478,32.639,
+Lausen-Grünau,Plattenbau im Umbruch,Schönefeld-Ost 2019,Paunsdorf 2017,Paunsdorf 2015,-0.199,-0.334,0.112,0.013,-1.782,0.057,88.453,22.345,19.726,
+Wahren,Aufholende Mitte,Gohlis-Nord 2019,Böhlitz-Ehrenberg 2011,Dölitz-Dösen 2013,-0.201,-0.418,0.123,0.007,-0.116,0.165,104.034,11.313,27.962,
+Connewitz,Aufholende Mitte,Dölitz-Dösen 2013,Dölitz-Dösen 2011,Leutzsch 2013,-0.213,-0.361,0.243,0.047,0.543,-0.174,99.966,8.516,39.18,Connewitz (2020)
+Probstheida,Ruhige Wohnlagen,Holzhausen 2019,Holzhausen 2011,Engelsdorf 2015,-0.218,-0.58,0.025,0.003,0.027,-0.231,100.567,8.699,33.852,
+Zentrum-Ost,Innenstadt im Bauboom,Zentrum-Süd 2017,Zentrum-Süd 2015,Zentrum-Süd 2019,-0.225,-0.382,-0.056,0.0,2.662,-0.363,120.673,4.824,42.483,
+Gohlis-Nord,Aufholende Mitte,Schönau 2019,Dölitz-Dösen 2013,Leutzsch 2013,-0.227,-0.348,0.161,0.027,-0.315,0.21,93.092,12.539,26.325,
+Lindenthal,Ruhige Wohnlagen,Liebertwolkwitz 2019,Engelsdorf 2019,Böhlitz-Ehrenberg 2017,-0.244,-0.401,0.122,0.013,-0.714,-0.176,98.029,4.274,25.558,
+Meusdorf,Ruhige Wohnlagen,Hartmannsdorf-Knautnaundorf 2015,Hartmannsdorf-Knautnaundorf 2013,Hartmannsdorf-Knautnaundorf 2017,-0.276,-0.445,0.177,0.033,-0.241,0.445,104.746,5.545,26.297,
+Grünau-Siedlung,Ruhige Wohnlagen,Thekla 2019,Thekla 2017,Thekla 2015,-0.282,-0.319,0.416,0.2,-1.563,-0.19,83.385,5.695,29.017,
+Lützschena-Stahmeln,Ruhige Wohnlagen,Mölkau 2019,Holzhausen 2017,Liebertwolkwitz 2019,-0.287,-0.492,0.187,0.037,-0.68,-0.275,98.156,2.767,30.637,
+Holzhausen,Ruhige Wohnlagen,Mölkau 2019,Wiederitzsch 2019,Wiederitzsch 2017,-0.294,-0.602,0.083,0.02,-0.35,-0.208,103.539,5.312,32.552,
+Großzschocher,Ruhige Wohnlagen,Mockau-Nord 2013,Mockau-Nord 2015,Thekla 2019,-0.301,-0.44,0.157,0.047,-1.436,-0.135,95.288,10.491,24.761,
+Plaußig-Portitz,Aufholende Mitte,Baalsdorf 2011,Baalsdorf 2013,Baalsdorf 2015,-0.304,-0.464,0.421,0.18,-0.641,0.231,89.403,0.843,26.479,
+Burghausen-Rückmarsdorf,Ruhige Wohnlagen,Mölkau 2019,Mölkau 2017,Wiederitzsch 2017,-0.453,-0.626,0.024,0.017,-0.335,0.04,104.646,2.067,32.855,
+Wiederitzsch,Ruhige Wohnlagen,Engelsdorf 2017,Lützschena-Stahmeln 2019,Engelsdorf 2015,-0.457,-0.629,0.069,0.003,-0.029,-0.052,101.22,3.571,29.125,
