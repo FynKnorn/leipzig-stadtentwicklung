@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import requests
-from PIL import Image
+from PIL import Image, ImageOps
 
 from stadtentwicklung import config, plots
 
@@ -83,7 +83,7 @@ def titelbild() -> Path:
     """Bearbeitetes Titelbild; wird nur beim ersten Mal erzeugt."""
     if not ZIEL.exists():
         ZIEL.parent.mkdir(parents=True, exist_ok=True)
-        abendlicht(zuschnitt(Image.open(laden()))).save(ZIEL, quality=90)
+        abendlicht(zuschnitt(ImageOps.exif_transpose(Image.open(laden())))).save(ZIEL, quality=90)
     return ZIEL
 
 
