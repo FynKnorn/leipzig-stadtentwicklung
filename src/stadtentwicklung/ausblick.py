@@ -1,4 +1,10 @@
-"""Schritt 7: Ausblick. Wo könnte die Aufwertung in den vier Jahren nach 2023 ankommen?
+"""Schritt 7: Ausblick. Wo wertet es seit 2023 vermutlich auf, und was zeigen die Zahlen bis 2025?
+
+Die Umfragewerte (Miete, Einkommen, Bildung) reichen nur bis 2023, der getestete Schritt ist vier
+Jahre lang: Der Ausblick schätzt also, was 2023–2027 vermutlich passiert, eher eine Lagebild-
+Schätzung als eine Vorhersage. Die SGB-II-Quote gibt es schon bis 2025; daran wird der Ausblick
+zur Halbzeit geprüft (halbzeit). Festgehalten im Repo am 15.11.2026, bevor die Umfragewerte für
+2025 erschienen sind; sobald es sie gibt, prüft derselbe Befehl die ganze Vorhersage.
 
 Dasselbe Verfahren wie im Rückblick-Test (Schritt 6), jetzt mit allen Daten bis 2023: Für jeden
 Ortsteil die drei ähnlichsten früheren Zustände anderer Ortsteile (Stand 2011 bis 2019) und ihre
@@ -19,7 +25,7 @@ Zustände zur Wahl (fünf Startjahre statt einem oder drei), wie beim Test, der 
 import numpy as np
 import pandas as pd
 
-from stadtentwicklung import config, karte, merkmale, rueckblick
+from stadtentwicklung import config, daten, karte, merkmale, rueckblick
 
 LAEUFE = 300
 TOP = rueckblick.TOP
@@ -63,6 +69,40 @@ def abgleich(ergebnis: pd.DataFrame) -> tuple[int, float, float]:
     return treffer, TOP * k / n, p
 
 
+def halbzeit(ergebnis: pd.DataFrame, seed: int = 0) -> tuple[pd.DataFrame, dict]:
+    """Halbzeit-Prüfung mit der SGB-II-Quote, die es schon bis 2025 gibt. Gemessen wird die
+    relative Veränderung 2023 → 2025 gegenüber Leipzig (in Prozentpunkten fiele sie schon rechnerisch
+    dort stärker, wo sie hoch ist). Daneben zwei einfache Regeln: Sie fällt dort, wo sie hoch ist
+    (Niveau), oder dort, wo sie 2019 → 2023 schon gefallen ist (Trend)."""
+    tabelle = pd.read_parquet(daten.TABELLE)
+    sgb = merkmale.berechnen(tabelle)["sgb2"]
+    stadt = daten.reihe(tabelle, "k04_r04", "SGB-II-Quote", "Stadt").iloc[0]
+    jahre = [j for j in sgb.columns if j > 2023]
+    ende = max(jahre)
+    d = pd.DataFrame({"hinweis": ergebnis.hinweis, "sgb2_2019": sgb[2019], "sgb2_2023": sgb[2023],
+                      f"sgb2_{ende}": sgb[ende]}).dropna()
+    d["sgb2_relativ"] = 100 * (np.log(d[f"sgb2_{ende}"] / d.sgb2_2023)
+                               - np.log(stadt[ende] / stadt[2023]))
+    regeln = {"Zeitmaschine": d.hinweis, "Niveau": d.sgb2_2023,
+              "Trend": -(np.log(d.sgb2_2023 / d.sgb2_2019) - np.log(stadt[2023] / stadt[2019]))}
+    zufall = np.random.default_rng(seed)
+    ziehung = zufall.integers(0, len(d), (rueckblick.ZIEHUNGEN, len(d)))
+    wahr = -d.sgb2_relativ.to_numpy()
+    rangfolge = {}
+    for name, x in regeln.items():
+        boot = rueckblick.kennzahlen(x.to_numpy()[ziehung], wahr[ziehung], np.zeros(ziehung.shape))
+        rangfolge[name] = (rueckblick.kennzahlen(x.to_numpy(), wahr, np.zeros(len(d)))["rangfolge"],
+                           *np.nanquantile(boot["rangfolge"], [0.05, 0.95]))
+    vorne = d.hinweis.rank(ascending=False) <= TOP
+    zusammen = {"ende": ende, "ortsteile": len(d), "leipzig_2023": stadt[2023],
+                f"leipzig_{ende}": stadt[ende],
+                "top_schneller": int((d.sgb2_relativ[vorne] < 0).sum()),
+                "rest_schneller_anteil": float((d.sgb2_relativ[~vorne] < 0).mean()),
+                "top_relativ": float(d.sgb2_relativ[vorne].mean()),
+                "rest_relativ": float(d.sgb2_relativ[~vorne].mean()), "rangfolge": rangfolge}
+    return d.drop(columns="hinweis"), zusammen
+
+
 def schon_vorne() -> list[str]:
     """Ortsteile, die die Zeitmaschine in jedem Rückblick-Test unter den zehn stärksten Hinweisen
     hatte, die aber nie unter den zehn stärksten echten Aufwertungen waren."""
@@ -72,9 +112,10 @@ def schon_vorne() -> list[str]:
     return sorted(set.intersection(*tipps) - echt)
 
 
-def abbildung(ergebnis: pd.DataFrame, sgb2_leipzig: float):
-    """Links: Leipzig-Karte nach Hinweis bis 2027, Ortsteile mit sozialem Erhaltungsgebiet
-    umrandet. Rechts: die zehn stärksten Hinweise mit Sicherheit und SGB-II-Quote heute."""
+def abbildung(ergebnis: pd.DataFrame, pruefung: dict):
+    """Links: Leipzig-Karte nach Hinweis 2023–2027, Ortsteile mit sozialem Erhaltungsgebiet
+    umrandet. Rechts: die zehn stärksten Hinweise mit Sicherheit und der Halbzeit-Prüfung
+    (SGB-II-Quote 2023 → 2025)."""
     import geopandas as gpd
     import matplotlib.pyplot as plt
     from matplotlib.colorbar import ColorbarBase
@@ -86,8 +127,7 @@ def abbildung(ergebnis: pd.DataFrame, sgb2_leipzig: float):
     top = ergebnis.nlargest(TOP, "hinweis")
     treffer, erwartet, _ = abgleich(ergebnis)
     vorne = schon_vorne()
-    test = pd.read_csv(rueckblick.ERGEBNIS)
-    test_treffer = sorted({int(t) for t in test[test.verfahren == "Zeitmaschine"].treffer_top})
+    ende = pruefung["ende"]
     karte_ot = daten.ortsteile()
     karte_ot["hinweis"] = karte_ot.name.map(ergebnis.hinweis)
     geschuetzt = karte_ot[karte_ot.name.map(ergebnis.erhaltungsgebiet) != ""]
@@ -95,20 +135,21 @@ def abbildung(ergebnis: pd.DataFrame, sgb2_leipzig: float):
     plots.use_style()
     fig = plt.figure(figsize=(12.5, 9.2))
     kopf = plots.title_block(
-        fig, "Ausblick: Wo könnte die Aufwertung bis 2027 ankommen?",
-        "Die Hinweise zeigen nach Osten, oft in Gebiete, die die Stadt schon schützt",
-        "Für jeden Ortsteil zeigt die Zeitmaschine, was in seinen drei ähnlichsten Zwillingen in "
-        "den vier Jahren danach auf dem Aufwertungs-Index passiert ist (Daten bis 2023). Das ist "
-        "ein Hinweis, keine Vorhersage. Umrandet: Ortsteile, die ganz oder teilweise in einem "
-        "sozialen Erhaltungsgebiet der Stadt liegen (Milieuschutz). Rechts die zehn stärksten "
-        "Hinweise und wie sicher sie sind.", width=95)
+        fig, f"Lagebild: Wo es seit 2023 vermutlich aufwertet, mit erster Prüfung bis {ende}",
+        "Die Hinweise zeigen nach Osten, dort sinkt die SGB-II-Quote schneller als in Leipzig",
+        "Die Umfragewerte reichen nur bis 2023. Die Zeitmaschine schätzt daraus, wo die "
+        "Aufwertung 2023 bis 2027 vermutlich ankommt, also was gerade passiert. Die SGB-II-Quote "
+        f"gibt es schon bis {ende}: eine erste Prüfung. Umrandet: Ortsteile ganz oder teilweise in "
+        "einem sozialen Erhaltungsgebiet der Stadt (Milieuschutz).", width=95)
     plots.tiles(fig, [
         (f"{treffer} von {TOP}",
          f"stärksten Hinweisen liegen in einem Erhaltungsgebiet (zufällig: {plots.de(erwartet)})"),
-        (top.index[0], f"stärkster Hinweis, in {plots.de(100 * top.top_anteil.iloc[0])} % der "
-                       "Läufe unter den zehn stärksten"),
-        (" und ".join(map(str, test_treffer)) + f" von {TOP}",
-         "Tipps lagen im Rückblick-Test richtig"),
+        (f"{pruefung['top_schneller']} von {TOP}",
+         f"SGB II bis {ende} schneller gesunken als Leipzig (Rest: "
+         f"{plots.de(100 * pruefung['rest_schneller_anteil'])} %)"),
+        (plots.de(pruefung["rangfolge"]["Zeitmaschine"][0], 2),
+         f"Reihenfolge der Halbzeit-Prüfung (einfache Regeln: höchstens "
+         f"{plots.de(max(r[0] for n, r in pruefung['rangfolge'].items() if n != 'Zeitmaschine'), 2)})"),
     ], 0.03, kopf - 0.015, 0.94)
     unten_rand = 0.1
     hoehe = kopf - 0.13 - unten_rand
@@ -144,11 +185,12 @@ def abbildung(ergebnis: pd.DataFrame, sgb2_leipzig: float):
     bx.set_xlim(0, 1)
     bx.set_ylim(TOP + 0.2, -1.1)
     bx.set_axis_off()
-    balken_x, balken_b = 0.5, 0.3
+    balken_x, balken_b = 0.47, 0.22
     bx.text(0, -0.9, "Die zehn stärksten Hinweise", fontsize=9, fontweight=600, va="bottom")
     bx.text(balken_x, -0.9, "unter den zehn stärksten\n(von 300 Läufen)", fontsize=7.5,
             color=plots.MUTED, va="bottom", linespacing=1.2)
-    bx.text(1, -0.9, f"SGB II heute\n(Leipzig {plots.de(sgb2_leipzig)} %)", fontsize=7.5,
+    bx.text(1, -0.9, f"SGB II 2023 → {ende}\n(Leipzig {plots.de(pruefung['leipzig_2023'])} → "
+            f"{plots.de(pruefung[f'leipzig_{ende}'])} %)", fontsize=7.5,
             color=plots.MUTED, va="bottom", ha="right", linespacing=1.2)
     for y, (name, r) in enumerate(top.iterrows()):
         geschuetzt_text = r.erhaltungsgebiet.split(",")[0].strip() if r.erhaltungsgebiet else ""
@@ -164,12 +206,19 @@ def abbildung(ergebnis: pd.DataFrame, sgb2_leipzig: float):
                 solid_capstyle="round")
         bx.text(balken_x + balken_b + 0.025, y, f"{plots.de(100 * r.top_anteil)} %", fontsize=8.5,
                 va="center", color=plots.INK)
-        bx.text(1, y, f"{plots.de(r.sgb2_heute)} %", fontsize=9, va="center", ha="right",
-                color=plots.INK, fontweight=700 if r.sgb2_heute > sgb2_leipzig else 400)
+        if np.isfinite(r.sgb2_relativ):
+            schneller = r.sgb2_relativ < 0  # schneller gesunken als in Leipzig
+            bx.text(1, y, f"{plots.de(r.sgb2_2023)} → {plots.de(r[f'sgb2_{ende}'])} %", fontsize=9,
+                    va="center", ha="right", fontweight=700 if schneller else 400,
+                    color=plots.BLUE if schneller else plots.SECONDARY)
+        else:
+            bx.text(1, y, "keine Werte", fontsize=8, va="center", ha="right", color=plots.MUTED)
     if vorne:
         bx.text(0, TOP + 0.15, "* schon 2015 und 2019 unter den Tipps, aber beide Male nicht\n"
                 "   unter den zehn stärksten Aufwertungen", fontsize=7.5, color=plots.SECONDARY,
                 va="top", linespacing=1.35)
+    bx.text(1, TOP + 0.15, "blau: schneller gesunken\nals in Leipzig", fontsize=7.5, ha="right",
+            color=plots.BLUE, va="top", linespacing=1.35)
 
     fig.text(0.03, 0.012, config.QUELLE_STATISTIK + " (Bevölkerungsstatistik, Bürgerumfrage, "
              "Arbeitsagentur, Bautätigkeit), Ortsteil-Grenzen; soziale Erhaltungsgebiete: Stadt "
@@ -210,6 +259,8 @@ def main() -> None:
     for m in HEUTE:
         ergebnis[f"{m}_heute"] = werte[m]
     ergebnis["erhaltungsgebiet"] = erhaltungsgebiet().reindex(ergebnis.index).fillna("")
+    sgb2, pruefung = halbzeit(ergebnis)
+    ergebnis = ergebnis.join(sgb2)
     typen = pd.read_csv(config.TABLES_DIR / "typen_ortsteile.csv", index_col=0).typ
     ergebnis.insert(0, "typ", typen.reindex(ergebnis.index))
     ergebnis = ergebnis.sort_values("hinweis", ascending=False)
@@ -223,10 +274,14 @@ def main() -> None:
     print(f"Erhaltungsgebiete: {treffer} der Top {TOP} (zufällig erwartet {erwartet:.1f}, "
           f"p = {p:.4f})")
     print("schon 2015 und 2019 vorne, nie getroffen:", ", ".join(schon_vorne()))
+    print(f"Halbzeit {stichjahr} → {pruefung['ende']} ({pruefung['ortsteile']} Ortsteile mit Werten): "
+          f"SGB II schneller gesunken als in Leipzig bei {pruefung['top_schneller']} der Top {TOP}, "
+          f"bei den übrigen {100 * pruefung['rest_schneller_anteil']:.0f} %; relativ "
+          f"{pruefung['top_relativ']:+.1f} % vs. {pruefung['rest_relativ']:+.1f} %")
+    for name, (r, u, o) in pruefung["rangfolge"].items():
+        print(f"  Rangfolge {name}: {r:.2f} [{u:.2f}; {o:.2f}]")
     print(ERGEBNIS.relative_to(config.ROOT))
-    ew = karte.einwohner(karte.breit(lang).index).xs(stichjahr, level="jahr")
-    sgb2_leipzig = (werte.sgb2 * ew).sum() / ew.sum()
-    print(abbildung(ergebnis, sgb2_leipzig).relative_to(config.ROOT))
+    print(abbildung(ergebnis, pruefung).relative_to(config.ROOT))
 
 
 if __name__ == "__main__":
