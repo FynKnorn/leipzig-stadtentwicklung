@@ -74,10 +74,10 @@ body { font: 400 9pt/1.5 Inter, sans-serif; color: var(--ink); background: #dcda
 @media screen { .page { margin: 6mm auto; box-shadow: 0 1mm 4mm rgba(0,0,0,.12); } }
 .page { width: 210mm; height: 297mm; padding: 13mm 16mm 0; position: relative;
         overflow: hidden; background: #fff; break-after: page; }
-.kicker { display: flex; gap: 2.2mm; font: 600 9.2pt Inter; letter-spacing: .06em;
-          text-transform: uppercase; color: var(--blue); }
-.kicker .right { margin-left: auto; color: var(--muted); }
-h1 { font: 700 21pt/1.14 Inter; letter-spacing: -.02em; margin: 4.5mm 0 3mm; }
+.kicker { display: flex; gap: 2.2mm; font: 600 8.4pt Inter; letter-spacing: .1em;
+          text-transform: uppercase; color: var(--navy); }
+.kicker .right { margin-left: auto; font-weight: 500; opacity: .7; }
+h1 { font: 700 20pt/1.12 Inter; letter-spacing: -.025em; margin: 4.5mm 0 3mm; }
 h2 { font: 600 11pt/1.3 Inter; margin: 0 0 2mm; }
 h3 { font: 600 8pt/1.3 Inter; letter-spacing: .06em; text-transform: uppercase;
      color: var(--secondary); margin: 0 0 1.8mm; }
@@ -92,7 +92,8 @@ h1, h2, .lead { text-wrap: balance; }
 figure { margin: 3mm 0 0; }
 figure img { display: block; max-width: 100%; max-height: var(--fig, 150mm); margin: 0 auto; }
 figcaption { font-size: 6pt; line-height: 1.4; color: var(--muted); margin-top: 1.5mm; }
-h1.fig { font-size: 17pt; line-height: 1.2; margin: 3.5mm 0 2mm; }
+h1.fig { margin-bottom: 2.5mm; }
+.unter { font-size: 12pt; line-height: 1.38; color: var(--secondary); margin: -1mm 0 3mm; text-wrap: balance; }
 .how { font-size: 8.4pt; line-height: 1.5; color: var(--secondary); margin: 0; }
 .cols { column-count: 2; column-gap: 8mm; margin-top: 4mm; font-size: 8.5pt; line-height: 1.55; }
 .cols > * { break-inside: avoid; }
@@ -204,20 +205,20 @@ figcaption b { font-weight: 600; color: var(--secondary); }
 
 # Schlüssel, Teil, Titel im Inhalt, worum es geht, Seiten
 KAPITEL = [
-    ("kurz", "Überblick", "Das Wichtigste auf einer Seite", "sechs Befunde und was noch offen ist", 1),
-    ("frage", "Überblick", "Welches Viertel ist das nächste?", "die Frage, die Mieten und der Weg durch den Bericht", 1),
-    ("merkmale", "Woraus das Bild entsteht", "Dreizehn Merkmale", "was je Ortsteil und Jahr gezählt wird", 1),
-    ("umfrage", "Woraus das Bild entsteht", "Die Bürgerumfrage", "warum die Werte geglättet werden", 1),
-    ("karte", "Wie sich die Viertel verändern", "Innen nach oben, außen zurück",
+    ("kurz", "Überblick", "Ergebnisse im Überblick", "sechs Befunde und was noch offen ist", 1),
+    ("frage", "Überblick", "Mieten in den Leipziger Ortsteilen 2011 bis 2023", "die Frage, die Mieten und der Weg durch den Bericht", 1),
+    ("merkmale", "Woraus das Bild entsteht", "Merkmale je Ortsteil", "was je Ortsteil und Jahr gezählt wird", 1),
+    ("umfrage", "Woraus das Bild entsteht", "Glättung der Bürgerumfrage", "warum die Werte geglättet werden", 1),
+    ("karte", "Wie sich die Viertel verändern", "Aufwertungs-Index 2011 bis 2023",
      "der Aufwertungs-Index für alle 63 Ortsteile", 1),
-    ("typen", "Wie sich die Viertel verändern", "Sechs Typen", "Ortsteile mit ähnlichem Weg", 1),
-    ("zeitmaschine", "Wo es gerade passiert", "Die Zeitmaschine", "wer heute dasteht wie ein anderer damals", 1),
-    ("rueckblick", "Wo es gerade passiert", "Der Rückblick-Test", "hätte die Methode es 2015 und 2019 gewusst?", 1),
-    ("lagebild", "Wo es gerade passiert", "Wo es seit 2023 vermutlich aufwertet",
+    ("typen", "Wie sich die Viertel verändern", "Entwicklungstypen der Ortsteile", "Ortsteile mit ähnlichem Weg", 1),
+    ("zeitmaschine", "Wo es gerade passiert", "Ortsteile im Zeitvergleich", "wer heute dasteht wie ein anderer damals", 1),
+    ("rueckblick", "Wo es gerade passiert", "Rückblick-Test 2015 und 2019", "hätte die Methode es 2015 und 2019 gewusst?", 1),
+    ("lagebild", "Wo es gerade passiert", "Lagebild 2023 bis 2027",
      "das Lagebild mit erster Prüfung bis 2025", 1),
-    ("abgleich", "Wo es gerade passiert", "Was die Stadt schon tut", "soziale Erhaltungsgebiete und der Leipziger Osten", 1),
-    ("pruefung", "Einordnung", "Ein Lagebild, das sich selbst prüft", "drei Prüfungen, eine steht noch aus", 1),
-    ("grenzen", "Einordnung", "Wie sicher das ist", "Umfrage, Ortsteile, was die Daten nicht zeigen", 1),
+    ("abgleich", "Wo es gerade passiert", "Abgleich mit den Erhaltungsgebieten", "soziale Erhaltungsgebiete und der Leipziger Osten", 1),
+    ("pruefung", "Einordnung", "Prüfung des Lagebilds", "drei Prüfungen, eine steht noch aus", 1),
+    ("grenzen", "Einordnung", "Grenzen der Auswertung", "Umfrage, Ortsteile, was die Daten nicht zeigen", 1),
     ("technik", "Einordnung", "Technik und Daten", "Rechenweg, Quellen, Lizenzen", 1),
     ("lebenslauf", "Anhang", "Lebenslauf aller 63 Ortsteile", "je Ortsteil Verlauf, Kennzahlen, Zwilling, Lagebild",
      1 + math.ceil((63 - ERSTE) / JE_SEITE)),
@@ -308,7 +309,7 @@ def _tabelle(kopf: list, zeilen: list, zahlen: tuple = (), klassen: dict | None 
 def _kopf(f: "Fakten", name: str, kacheln: bool = True) -> str:
     k = f.koepfe[name]
     zellen = _kacheln([(w, t) for w, t in k["kacheln"]]) if kacheln and k["kacheln"] else ""
-    return (f'<h1 class="fig">{html.escape(k["titel"])}</h1>'
+    return (f'<p class="unter">{html.escape(k["titel"])}</p>'
             f'<p class="how">{html.escape(k["lesehilfe"])}</p>{zellen}')
 
 
@@ -370,7 +371,9 @@ def _rahmen(klasse: str, links: str, rechts: str, inhalt: str, nr: int, bei: dic
 def _seite(key: str, inhalt: str, bei: dict, titel: str | None = None, nr: int | None = None) -> str:
     teil, name = next((teil, name) for k, teil, name, *_ in KAPITEL if k == key)
     rechts = f"{TEIL_NR[teil]} · {teil}" if teil in TEIL_NR else teil
-    return _rahmen(key, titel or name, rechts, inhalt, nr or bei[key], bei)
+    if titel:  # Folgeseiten des Lebenslaufs bringen ihre eigene Dachzeile mit
+        return _rahmen(key, titel, rechts, inhalt, nr or bei[key], bei)
+    return _rahmen(key, rechts, "", f"<h1>{name}</h1>{inhalt}", nr or bei[key], bei)
 
 
 # ---------------------------------------------------------------- Seiten
@@ -457,7 +460,7 @@ def kurz_seite(f: Fakten, bei: dict) -> str:
         return (f'<div class="finding"><div class="big">{gross}<span>{unter}</span></div>'
                 f"<div><h2>{titel}</h2><p>{text}</p></div></div>")
     return _seite("kurz", f"""
-  <h1>Die Aufwertung ist im Westen angekommen und wandert jetzt durch den Leipziger Osten</h1>
+  <p class="unter">Die Aufwertung ist im Westen angekommen und wandert jetzt durch den Leipziger Osten</p>
   <p class="lead">Sechs Befunde aus 63 Ortsteilen und 13 Jahren Daten. Die Daten zeigen, wer in einem
   Viertel wohnt und wie sich das verändert; ob Menschen verdrängt werden, zeigen sie nicht.</p>
   {befund(miete[0][0], "Grundmiete in Leipzig 2011/13 bis 2021/23",
@@ -543,7 +546,7 @@ def merkmale_seite(f: Fakten, bei: dict) -> str:
     gruende = "".join(f"<li><b>{html.escape(r['name'])}</b>: {html.escape(r.status.removeprefix('verworfen: '))}</li>"
                       for _, r in verworfen.iterrows())
     return _seite("merkmale", f"""
-  <h1>Dreizehn Zahlen beschreiben jeden Ortsteil in jedem Umfragejahr</h1>
+  <p class="unter">Dreizehn Zahlen beschreiben jeden Ortsteil in jedem Umfragejahr</p>
   <p class="lead">Wer wohnt dort, wer kommt und geht, wie geht es den Menschen, was kostet das Wohnen?
   Für jede dieser Fragen gibt es offene Zahlen der Stadt, je Ortsteil, für die Jahre der Bürgerumfrage
   2011, 2013 … 2023. Das sind 63 Ortsteile mal 7 Jahre mal 13 Merkmale.</p>
@@ -636,7 +639,7 @@ def zeitmaschine_seite(f: Fakten, bei: dict) -> str:
     connewitz = f.zm[f.zm.zwilling_1 == "Connewitz"].index
     return _seite("zeitmaschine", f"""
   {_kopf(f, "zeitmaschine")}
-  {_bild(f, "zeitmaschine", 157)}
+  {_bild(f, "zeitmaschine", 146)}
   <div class="cols">
     <h3>Warum das interessant ist</h3>
     <p>Viertel verändern sich selten über Nacht. Wenn ein Ortsteil heute so dasteht wie ein anderer vor
@@ -664,7 +667,7 @@ def rueckblick_seite(f: Fakten, bei: dict) -> str:
     rauschen = [f.rb_wert(j, "Zeitmaschine", "verlaesslichkeit_wirklichkeit") for j in rueckblick.STICHJAHRE]
     return _seite("rueckblick", f"""
   {_kopf(f, "rueckblick")}
-  {_bild(f, "rueckblick", 126)}
+  {_bild(f, "rueckblick", 114)}
   <div class="halves" style="margin-top: 3mm">
     <div class="text">
       <h3 style="margin-top: 0">Die Gegner</h3>
@@ -735,7 +738,7 @@ def abgleich_seite(f: Fakten, bei: dict) -> str:
                   f"{de(draussen.index_heute.iloc[0], 2)} (Leipzig = 0). Ein Ortsteil, auf den man achten "
                   f"könnte.</p>") if kandidat else ""
     return _seite("abgleich", f"""
-  <h1>{f.treffer} der zehn stärksten Hinweise liegen dort, wo die Stadt schon Milieuschutz hat</h1>
+  <p class="unter">{f.treffer} der zehn stärksten Hinweise liegen dort, wo die Stadt schon Milieuschutz hat</p>
   <p class="lead">Leipzig hat neun soziale Erhaltungsgebiete. Dort braucht es für Modernisierungen und die
   Umwandlung in Eigentumswohnungen eine Genehmigung, damit die Bewohnerschaft nicht verdrängt wird. Zufällig
   gezogen, lägen von zehn Ortsteilen im Mittel {de(f.erwartet, 1)} in einem solchen Gebiet; dass es
@@ -824,7 +827,7 @@ def pruefung_seite(f: Fakten, bei: dict) -> str:
       <p class="small">festgehalten am {FESTGEHALTEN[0]}</p></div>
   </div>"""
     return _seite("pruefung", f"""
-  <h1>Das Lagebild prüft sich in drei Stufen selbst; die dritte steht noch aus</h1>
+  <p class="unter">Das Lagebild prüft sich in drei Stufen selbst; die dritte steht noch aus</p>
   <p class="lead">Wer sagt, wo es als Nächstes passiert, sollte auch sagen, woran man merkt, dass er
   falsch lag. Deshalb ist die Methode im Rückblick getestet, mit den ersten neuen Zahlen geprüft und so
   festgehalten, dass sie sich später nicht mehr anpassen lässt.</p>
@@ -854,7 +857,7 @@ def grenzen_seite(f: Fakten, bei: dict) -> str:
     unsicher = f.typen[f.typen.sicherheit < typen.UNSICHER].sort_values("sicherheit")
     mn = f.lang[(f.lang.gebiet == "Mockau-Nord") & (f.lang.jahr == 2023)].set_index("merkmal").wert
     return _seite("grenzen", f"""
-  <h1>Gut genug für ein Lagebild der Stadt, nicht für Aussagen über einzelne Häuser oder Menschen</h1>
+  <p class="unter">Gut genug für ein Lagebild der Stadt, nicht für Aussagen über einzelne Häuser oder Menschen</p>
   <p class="lead">Der Bericht soll zeigen, wo sich ein genauerer Blick lohnt. Für Entscheidungen braucht es
   mehr: Daten zu Angebotsmieten, Eigentümerwechseln und Umzugsgründen, und Gespräche vor Ort.</p>
   <div class="cols" style="font-size: 9pt; line-height: 1.65">
@@ -925,7 +928,7 @@ def technik_seite(f: Fakten, bei: dict) -> str:
         ("Leipziger Osten", "Leipziger Internet Zeitung (01/2022), Stadt Leipzig", "Text"),
     ]
     return _seite("technik", f"""
-  <h1>Alles aus offenen Daten, jeder Schritt mit einem Befehl nachzurechnen</h1>
+  <p class="unter">Alles aus offenen Daten, jeder Schritt mit einem Befehl nachzurechnen</p>
   <p class="lead">Der Code ist ein Python-Paket, jeder Schritt ein Modul. Wer die Daten lädt, kann jede Zahl
   in diesem Bericht nachrechnen; alles läuft in wenigen Minuten auf einem Laptop.</p>
   <h3>Rechenweg</h3>
@@ -1024,7 +1027,7 @@ def lebenslauf_seiten(f: Fakten, bei: dict) -> list[str]:
                         [("Grundmiete", "miete", " (Leipzig = 100)"), ("SGB-II-Quote", "sgb2", " %"),
                          ("Hochschulabschluss", "hochschule", " %"), ("Durchschnittsalter", "alter", " Jahre")])
     erste = f"""
-  <h1 class="fig">Lebenslauf aller 63 Ortsteile</h1>
+  <p class="unter">Verlauf, Kennzahlen, Zwilling und Lagebild je Ortsteil</p>
   <p class="how">Je Ortsteil, alphabetisch: Stadtbezirk und Typ, der Verlauf des Aufwertungs-Index von 2011 bis
   2023, vier Kennzahlen vorher und nachher, der Zwilling aus der Zeitmaschine und der Platz im Lagebild 2023
   bis 2027. Leipzig zum Vergleich: {leipzig}.</p>
@@ -1040,7 +1043,7 @@ def lebenslauf_seiten(f: Fakten, bei: dict) -> list[str]:
         kopf = erste if i == 0 else ""
         titel = f"Lebenslauf · {gruppe[0]} bis {gruppe[-1]}"
         seiten.append(_seite("lebenslauf", f'{kopf}<div class="cards">{karten}</div>', bei,
-                             titel=titel, nr=bei["lebenslauf"] + i))
+                             titel=titel if i else None, nr=bei["lebenslauf"] + i))
     return seiten
 
 
@@ -1050,11 +1053,20 @@ SEITEN = {"kurz": kurz_seite, "frage": frage_seite, "merkmale": merkmale_seite, 
           "pruefung": pruefung_seite, "grenzen": grenzen_seite, "technik": technik_seite}
 
 
+def _bindestriche(seite: str) -> str:
+    """In Titeln und Untertiteln Wörter mit Bindestrich nicht trennen („Stadt-Median“, „SGB-II-Quote“)."""
+    def h1(m: re.Match) -> str:
+        return re.sub(r">([^<>]*)<", lambda t: ">" + re.sub(
+            r"(\S*\w-\w\S*)", r'<span style="white-space: nowrap">\1</span>', t[1]) + "<", m[0])
+    return re.sub(r"<h1[^>]*>.*?</h1>|<p class=\"unter\">.*?</p>", h1, seite, flags=re.S)
+
+
 def _kleben(seite: str) -> str:
     """Geschützte Leerzeichen, damit keine Zeile mit „%“ oder „J.“ beginnt (nur im Text)."""
     def text(m: re.Match) -> str:
         t = m.group()
         t = re.sub(r"(\d) (%|J\.|Jahre|Jahren|Ortsteile|Ortsteilen|Einwohner|km|von 10|von 63)", "\\1\u00a0\\2", t)
+        t = re.sub(r"(?<=\d\.) (?=\w)|(?<=\d) (?=bis\b)", "\u00a0", t)  # „jeder 4. Weg“, „10 bis 20“
         return re.sub(r"\b(Seite|Platz|von|bis|ab|seit) (\d)", "\\1\u00a0\\2", t)
     return re.sub(r">[^<>]+<", text, seite)
 
@@ -1068,7 +1080,7 @@ def dokument(f: Fakten) -> str:
     for key, *_ in KAPITEL:
         seiten += lebenslauf_seiten(f, bei) if key == "lebenslauf" else [SEITEN[key](f, bei)]
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>{TITEL}</title>'
-            f"<style>{_schrift_css()}</style>{UEBERLAUF}</head><body>{''.join(_kleben(s) for s in seiten)}</body></html>")
+            f"<style>{_schrift_css()}</style>{UEBERLAUF}</head><body>{''.join(_bindestriche(_kleben(s)) for s in seiten)}</body></html>")
 
 
 def _windows(pfad: Path) -> str:
