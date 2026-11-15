@@ -1,0 +1,64 @@
+gebiet,typ,sicherheit,start_achse_1,start_achse_2,start_achse_3,schritt_achse_1,schritt_achse_2,schritt_achse_3
+Lindenau,Schnelle Aufwertung,1.0,2.216,0.341,0.402,-1.556,0.935,-0.346
+Neustadt-Neuschönefeld,Schnelle Aufwertung,1.0,3.117,-0.578,0.361,-1.014,0.95,0.459
+Volkmarsdorf,Schnelle Aufwertung,1.0,3.739,-1.288,0.525,-0.772,0.629,-0.48
+Altlindenau,Schnelle Aufwertung,0.9966666666666667,1.953,-0.24,0.031,-1.207,0.899,0.023
+Reudnitz-Thonberg,Schnelle Aufwertung,0.9733333333333334,1.418,0.102,0.264,-0.901,0.918,0.427
+Anger-Crottendorf,Aufholende Mitte,0.94,1.175,-0.575,-0.12,-0.351,0.199,0.047
+Stötteritz,Aufholende Mitte,0.94,-0.135,-0.064,-0.205,-0.42,0.427,0.271
+Leutzsch,Aufholende Mitte,0.91,-0.109,-0.273,0.166,-0.319,0.236,-0.352
+Möckern,Aufholende Mitte,0.91,0.3,-0.736,-0.153,0.353,0.729,0.97
+Neulindenau,Aufholende Mitte,0.91,0.322,-0.945,0.076,-0.528,0.532,0.791
+Schönau,Aufholende Mitte,0.91,-0.466,-1.676,0.437,0.269,0.546,1.4
+Plaußig-Portitz,Aufholende Mitte,0.9,-2.653,-0.786,0.205,0.546,0.187,1.61
+Gohlis-Nord,Aufholende Mitte,0.8666666666666667,-0.435,-0.606,-0.51,-0.174,0.357,2.115
+Eutritzsch,Aufholende Mitte,0.8566666666666667,0.133,-0.041,-0.09,-0.426,0.094,0.852
+Schönefeld-Abtnaundorf,Aufholende Mitte,0.8466666666666667,1.164,-0.774,0.025,-0.016,0.023,0.125
+Kleinzschocher,Aufholende Mitte,0.82,0.872,-0.72,-0.021,-0.677,0.594,-0.213
+Wahren,Aufholende Mitte,0.8133333333333334,-0.685,-0.227,-0.116,0.003,-0.032,-0.016
+Connewitz,Aufholende Mitte,0.7133333333333334,0.357,0.59,-0.299,-0.706,-0.041,0.832
+Mockau-Süd,Aufholende Mitte,0.6766666666666666,0.574,-1.026,-0.098,0.063,-0.25,-0.207
+Sellerhausen-Stünz,Aufholende Mitte,0.6766666666666666,-0.013,-1.239,-0.041,0.058,-0.186,-0.054
+Schleußig,Schon oben,0.9966666666666667,-0.41,1.65,-0.872,-0.208,-0.187,-0.751
+Zentrum-Nordwest,Schon oben,0.9966666666666667,-0.716,2.67,-1.172,0.098,-0.316,0.262
+Gohlis-Mitte,Schon oben,0.9933333333333333,-0.557,1.019,-0.831,-0.094,-0.431,-0.153
+Südvorstadt,Schon oben,0.9866666666666667,0.261,1.844,-0.584,-0.456,-0.16,-0.068
+Zentrum-Süd,Schon oben,0.9833333333333333,0.334,2.214,-0.445,-0.431,-0.368,0.557
+Zentrum-Nord,Schon oben,0.8966666666666666,0.466,1.817,-0.163,0.057,-0.185,-0.701
+Marienbrunn,Schon oben,0.8433333333333334,-0.69,0.188,-0.701,0.303,-0.455,-0.114
+Zentrum-West,Schon oben,0.8333333333333334,0.23,2.447,0.408,-0.224,0.093,-0.153
+Plagwitz,Schon oben,0.7666666666666667,0.72,1.09,0.092,-0.533,0.168,-0.732
+Zentrum,Innenstadt im Bauboom,0.9533333333333334,1.084,2.354,-0.264,-0.624,0.613,1.731
+Zentrum-Ost,Innenstadt im Bauboom,0.9533333333333334,0.24,2.68,-0.432,-0.365,0.135,2.004
+Zentrum-Südost,Innenstadt im Bauboom,0.95,2.671,1.017,-0.035,-0.485,0.622,1.591
+Grünau-Mitte,Plattenbau im Umbruch,1.0,1.059,-2.228,0.041,0.781,-0.535,-0.264
+Grünau-Nord,Plattenbau im Umbruch,1.0,0.825,-2.302,0.085,0.835,-0.328,-0.306
+Grünau-Ost,Plattenbau im Umbruch,1.0,-0.053,-2.013,-0.151,1.013,-0.841,-0.219
+Mockau-Nord,Plattenbau im Umbruch,1.0,-0.42,-1.401,-0.033,1.477,0.093,0.115
+Paunsdorf,Plattenbau im Umbruch,1.0,0.451,-1.809,0.2,0.802,-0.2,-0.045
+Schönefeld-Ost,Plattenbau im Umbruch,0.9966666666666667,0.02,-1.672,-0.071,0.646,-0.365,-0.07
+Lausen-Grünau,Plattenbau im Umbruch,0.8333333333333334,0.122,-1.556,0.3,0.42,-0.171,0.274
+Althen-Kleinpösna,Ruhige Wohnlagen,0.9966666666666667,-2.099,-0.443,0.508,0.059,-0.576,-0.524
+Probstheida,Ruhige Wohnlagen,0.9966666666666667,-1.58,0.405,0.863,0.073,-0.355,-0.116
+Lindenthal,Ruhige Wohnlagen,0.9933333333333333,-1.897,0.011,0.533,0.083,-0.694,-0.483
+Seehausen,Ruhige Wohnlagen,0.9933333333333333,-2.39,0.274,0.742,0.628,-0.36,-0.39
+Baalsdorf,Ruhige Wohnlagen,0.99,-2.972,0.157,1.36,0.087,-0.938,-1.296
+Burghausen-Rückmarsdorf,Ruhige Wohnlagen,0.99,-2.452,0.031,0.813,0.284,-0.407,-1.292
+Engelsdorf,Ruhige Wohnlagen,0.99,-2.145,-0.106,0.583,0.352,-0.708,-1.18
+Liebertwolkwitz,Ruhige Wohnlagen,0.99,-1.914,-0.67,0.679,0.123,-0.027,-1.075
+Wiederitzsch,Ruhige Wohnlagen,0.99,-2.25,0.368,0.194,0.137,-0.425,-0.018
+Hartmannsdorf-Knautnaundorf,Ruhige Wohnlagen,0.9866666666666667,-1.732,-0.026,0.965,-0.662,-0.514,-0.965
+Böhlitz-Ehrenberg,Ruhige Wohnlagen,0.9833333333333333,-1.5,-0.419,0.279,0.138,-0.264,-1.095
+Heiterblick,Ruhige Wohnlagen,0.9833333333333333,-2.578,0.015,0.421,0.607,-1.048,-1.546
+Grünau-Siedlung,Ruhige Wohnlagen,0.98,-2.479,-0.792,0.298,0.62,-0.747,-0.488
+Holzhausen,Ruhige Wohnlagen,0.9766666666666667,-2.085,-0.331,0.352,0.073,0.023,-0.581
+Lützschena-Stahmeln,Ruhige Wohnlagen,0.9766666666666667,-2.325,-0.318,0.232,0.272,-0.342,-0.579
+Knautkleeberg-Knauthain,Ruhige Wohnlagen,0.9733333333333334,-2.434,-0.18,0.421,0.043,0.068,-0.455
+Mölkau,Ruhige Wohnlagen,0.9666666666666667,-2.462,-0.018,-0.043,0.467,-0.587,-0.772
+Thekla,Ruhige Wohnlagen,0.9366666666666666,-1.256,-0.931,0.151,0.349,-0.633,-0.619
+Dölitz-Dösen,Ruhige Wohnlagen,0.93,-0.786,0.573,0.441,-0.048,-0.982,-1.265
+Großzschocher,Ruhige Wohnlagen,0.91,-1.185,-0.947,0.235,0.339,-0.403,-0.392
+Miltitz,Ruhige Wohnlagen,0.8233333333333334,-2.094,-0.54,-0.378,0.13,-0.96,-0.952
+Meusdorf,Ruhige Wohnlagen,0.7866666666666666,-1.04,-0.831,0.704,0.003,0.313,0.006
+Gohlis-Süd,Ruhige Wohnlagen,0.7766666666666666,-0.583,1.63,0.327,0.186,-0.578,-1.177
+Lößnig,Ruhige Wohnlagen,0.31666666666666665,0.435,-0.668,-0.252,-0.034,-0.783,-0.526

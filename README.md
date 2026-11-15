@@ -5,7 +5,7 @@ Plagwitz, Lindenau und Connewitz haben sich in 15 Jahren stark verändert. Welch
 <details>
 <summary>English summary</summary>
 
-How are Leipzig's 63 districts (Ortsteile) changing, and which neighbourhood comes next? The project follows every district through the city's open small-area statistics (population and age, migration, rents, income, employment), places each district's path on a common map of development (principal components), groups typical trajectories and uses a "time machine" to find districts that look today like others did ten years ago. A backtest checks whether this works: the method only sees data up to 2016 and has to predict what happened by 2023. The result is a plain-language PDF report in German with a short profile of every district. Status: steps 1 to 3 of 8 done. All 48 small-area series (340,794 values, mostly 2000–2025, all 63 districts) load with one command. First look: rents of existing contracts rose by 38 % citywide from 2011 to 2023, most in Lindenau (+53 %), Reudnitz-Thonberg and Plagwitz (+50 % each), while the population grew by 22 % to 634,000. Step 2 builds 13 indicators per district and survey year (2011–2023). The five survey-based ones (roughly 65 answers per district) are smoothed over time and towards the city district (small area estimation with a Gaussian process) and carry honest error bands: 91–95 % of held-out survey values fall inside the 95 % band. Step 3 condenses them into a common map (principal components, 74 % of the variance on two axes: "high turnover vs. settled" and "pricier, more academic vs. simpler"). Inner districts move up (most: Neustadt-Neuschönefeld, Lindenau, Reudnitz-Thonberg, Altlindenau), the outskirts fall behind: 25 of the 31 districts more than 5 km from the centre lost ground relative to the city.
+How are Leipzig's 63 districts (Ortsteile) changing, and which neighbourhood comes next? The project follows every district through the city's open small-area statistics (population and age, migration, rents, income, employment), places each district's path on a common map of development (principal components), groups typical trajectories and uses a "time machine" to find districts that look today like others did ten years ago. A backtest checks whether this works: the method only sees data up to 2016 and has to predict what happened by 2023. The result is a plain-language PDF report in German with a short profile of every district. Status: steps 1 to 4 of 8 done. All 48 small-area series (340,794 values, mostly 2000–2025, all 63 districts) load with one command. First look: rents of existing contracts rose by 38 % citywide from 2011 to 2023, most in Lindenau (+53 %), Reudnitz-Thonberg and Plagwitz (+50 % each), while the population grew by 22 % to 634,000. Step 2 builds 13 indicators per district and survey year (2011–2023). The five survey-based ones (roughly 65 answers per district) are smoothed over time and towards the city district (small area estimation with a Gaussian process) and carry honest error bands: 91–95 % of held-out survey values fall inside the 95 % band. Step 3 condenses them into a common map (principal components, 74 % of the variance on two axes: "high turnover vs. settled" and "pricier, more academic vs. simpler"). Inner districts move up (most: Neustadt-Neuschönefeld, Lindenau, Reudnitz-Thonberg, Altlindenau), the outskirts fall behind: 25 of the 31 districts more than 5 km from the centre lost ground relative to the city. Step 4 groups the districts into six types of development (Ward clustering on start position and change; 92 % of assignments survive re-clustering with survey noise): rapid upgrading (5 districts), catching up (15), already up (9), inner city building boom (3), prefab estates in transition (7) and quiet residential areas (24).
 
 </details>
 
@@ -34,6 +34,19 @@ Schritt 3 fertig: **Eine gemeinsame Karte für alle Ortsteile und Jahre.** `pyth
 
 Die Fehlerspanne der Umfragewerte wird auf die Achsen übertragen ([Ladungen](results/tables/karte_ladungen.csv), [Wege aller Ortsteile](results/tables/karte_wege.csv)). Die Abbildung oben zeigt Achse 2 als **Aufwertungs-Index**: Wie hat sich ein Ortsteil von 2011/13 bis 2021/23 gegenüber Leipzig verändert? Das innere Leipzig zieht nach oben, der Stadtrand fällt zurück. Von den 31 Ortsteilen, die mehr als 5 km vom Zentrum entfernt liegen, fallen 25 zurück, innerhalb von 5 km nur 13 von 32. Am stärksten nach oben ziehen Neustadt-Neuschönefeld, Lindenau, Reudnitz-Thonberg und Altlindenau (je etwa +0,9, gleichauf), alle zugleich weg vom Kommen und Gehen hin zu mehr Sesshaftigkeit. Am stärksten zurück fallen Heiterblick, Dölitz-Dösen, Miltitz, Baalsdorf und Grünau-Ost. Die Unsicherheit einer Veränderung liegt bei etwa ± 0,2 (95 %).
 
+Schritt 4 fertig: **Sechs Typen der Entwicklung.** `python -m stadtentwicklung.typen` fasst Ortsteile mit ähnlicher Lage 2011/13 und ähnlicher Veränderung bis 2021/23 zusammen. Grundlage sind die drei Achsen aus Schritt 3, gruppiert nach Ward. Ab fünf Typen sind sich Ward und k-Means weitgehend einig, bei sechs trennt sich die Innenstadt mit Bauboom ab. Benannt wird jeder Typ über einen Ankerort, damit die Namen nicht an zufälligen Gruppennummern hängen. Wie sicher eine Zuordnung ist, prüft eine Gegenprobe: Die Lage wird 300-mal im Rahmen der Unsicherheit der Umfragewerte verwackelt und neu gruppiert. Im Mittel bleiben 92 % der Ortsteile in ihrem Typ, nur Lößnig, Mockau-Süd und Sellerhausen-Stünz liegen unter 70 % ([Typ je Ortsteil](results/tables/typen_ortsteile.csv), [Steckbriefe](results/tables/typen_steckbriefe.csv)).
+
+| Typ | Ortsteile | kennzeichnend (Median 2011/13 → 2021/23) |
+|---|---|---|
+| Schnelle Aufwertung | 5, z. B. Lindenau, Neustadt-Neuschönefeld | SGB-II-Quote 30 → 12 %, Grundmiete 96 → 104 (Leipzig = 100) |
+| Aufholende Mitte | 15, z. B. Stötteritz, Leutzsch, Connewitz | SGB-II-Quote 24 → 13 %, Hochschulabschluss 19 → 25 % |
+| Schon oben | 9, z. B. Schleußig, Südvorstadt, Plagwitz | Grundmiete 108 → 111, hoch gestartet und oben geblieben |
+| Innenstadt im Bauboom | 3, Zentrum, Zentrum-Ost, Zentrum-Südost | Neubau 0,5 → 11 je 100 Wohnungen |
+| Plattenbau im Umbruch | 7, z. B. Grünau, Paunsdorf, Mockau-Nord | Migrationshintergrund 7 → 23 %, Grundmiete fällt relativ |
+| Ruhige Wohnlagen | 24, vor allem am Stadtrand | Durchschnittsalter steigt, Grundmiete 102 → 99 |
+
+![Sechs Typen der Entwicklung auf je einer kleinen Leipzig-Karte](results/figures/typen_entwicklung.png)
+
 ## Fahrplan
 
 | | Schritt | Stand |
@@ -41,7 +54,7 @@ Die Fehlerspanne der Umfragewerte wird auf die Achsen übertragen ([Ladungen](re
 | 1 | Daten laden und prüfen: alle kleinräumigen Reihen der Stadt, Ortsteil-Grenzen, Abdeckung je Reihe und Jahr | fertig |
 | 2 | Merkmale wählen und aufbereiten: Anteile statt Zählungen, Unsicherheit der Umfragewerte, Lücken | fertig |
 | 3 | Karte der Entwicklung: alle Ortsteile und Jahre in einem gemeinsamen Raum (Hauptkomponenten), Wege von 2011 bis heute | fertig |
-| 4 | Typen der Entwicklung: Verläufe gruppieren, Steckbrief je Typ | |
+| 4 | Typen der Entwicklung: Verläufe gruppieren, Steckbrief je Typ | fertig |
 | 5 | Zeitmaschine: für jeden Ortsteil der ähnlichste frühere Zustand eines anderen Ortsteils | |
 | 6 | Rückblick-Test: nur Daten bis 2016, Vorhersage bis 2023, gegen einfache Grundlinien | |
 | 7 | Ausblick: welche Ortsteile als Nächstes unter Druck geraten, mit Unsicherheit; Abgleich mit Plänen der Stadt und Berichten | |
